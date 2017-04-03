@@ -1,10 +1,14 @@
 # Retro-205 Project Wiki #
 
-This wiki contains set-up and operating instructions for the retro-205 emulator.
+This wiki contains set-up and operating instructions for the retro-205 emulator, an implementation of the ElectroData/Burroughs Datatron 205 computer system.
+
+** UNDER CONSTRUCTION **
 
 Click on a link below or select from the table of contents to the right to show a wiki page:
 
   * Set Up
-      * [[Under Construction|ToBeProvided]]
+      * [[Getting Started|GettingStarted]]
+      * [[Configuring the System|ConfiguringTheSystem]]
   * Operations
-      * [[Under Construction|ToBeProvided]]
+      * [[Using the Control Consoles|UsingTheConsoles]]
+      * [[Using the Flexowriter and Paper Tape|UsingTheFlex]]
