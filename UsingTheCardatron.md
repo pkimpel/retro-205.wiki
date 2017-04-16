@@ -1,15 +1,14 @@
 # Using the 205 Cardatron
 
-**UNDER CONSTRUCTION**
 
-The Cardatron was a set of interface units that allowed a 205 (and later the Burroughs 220) to use standard IBM punched card equipment. The Cardatron consisted of a single Control Unit and up to seven Input or Output Units. Input Units attached to card readers; Output Units attached to tabulators (line printers) and card punches. One Input or Output Unit was required for each card machine.
+The Cardatron was a set of interface units that allowed a 205 (and later, the Burroughs 220) to use standard IBM punched card equipment. The Cardatron consisted of a single Control Unit and up to seven Input or Output Units. Input Units attached to card readers; Output Units attached to tabulators (line printers) and card punches. One Input or Output Unit was required for each card machine.
 
 The Input and Output Units contained small drums that were used for two purposes:
 
-  * The drum buffered the data for one card image. This allowed the card machine to operate somewhat asynchronously from the rest of the system. The processor could continue running while the card machine processed the card image.
+  * The drum buffered the data for one card or line image. This allowed the card machine to operate somewhat asynchronously from the rest of the system. The processor could continue running while the card machine processed the card image.
   * The drum held the data for five "format bands." These were digit strings that controlled how data was translated and edited between the card machine and the 205 memory. On input, a punch in a designated column of the card indicated which format band should be applied. On output, the format band was selected by a digit in the instruction word.
 
-See the [Burroughs 205 Cardatron System Handbook](https://www.dropbox.com/s/mmrpeko4ne2nzpj/3025_Cardatron_system.pdf?dl=0) for a description of the various units, the drums, the format bands, and how the Cardatron translated and edited data.
+See the [Burroughs 205 Cardatron System Handbook](https://www.dropbox.com/s/mmrpeko4ne2nzpj/3025_Cardatron_system.pdf?dl=0) for a description of the various units, the drums, the format bands, and how the Cardatron translated and edited data. For an introduction to the Cardatron and a description of how it worked, see this [post on Tom Sawyer's 205 and 220 blog](http://datatron.blogspot.com/2015/03/the-mighty-cardatron.html).
 
 
 ## Cardatron Control Unit
@@ -24,7 +23,7 @@ The **OU** lamp is on if last I/O was to an Output Unit and off if to an Input U
 
 The **UD**_n_ lamps indicate in binary the unit number last addressed. Note that the unit number is qualified by the **OU** lamp, indicating whether it was an Input or an Output Unit.
 
-The **RD**_n_ lamps indicate the current "relay designate" settings. The four bits of the "r-digit" in a Cardatron Write (CDW, 54) instruction would set these relays, which in turn could be sensed by the card machine for special action, typically carriage control, depending on how the card machine's plugboard was wired.
+The **RD**_n_ lamps indicate the current "relay designate" settings. The four bits of the "r-digit" in a Cardatron Write (CDW, 54) instruction would set these relays, which in turn could be sensed by the card machine for special action -- typically carriage control -- depending on how the card machine's plugboard was wired.
 
 The **GENERAL CLEAR** button clears both the Cardatron Control Unit and the processor. It does not clear the individual Input and Output Units.
 
@@ -35,7 +34,7 @@ See the section [Loading Object Decks](#loading-object-decks), below, for detail
 
 ## Cardatron Input Unit
 
-The Input Unit interfaced card readers to the Control Unit. In the emulator, each Input Unit has a window that combines the controls for the unit and its card machine:
+The Input Unit interfaced card readers to the Control Unit. In the emulator, Input Units model the IBM 087/089 collator, reading 240 cards per minute. Each Input Unit has a window that combines the controls for the unit and its card machine:
 
 ![Cardatron Input Unit for Punched Cards](images/CardatronInputPanel.png)
 
@@ -49,13 +48,13 @@ The **RLO** (Reload Lockout) lamp lights when reload lockout is in effect for th
 
 The **FLO** (Format Lockout) lamp lights when reload lockout has been initiated by a 8-punch in the format-selection column of the card instead of the low-order bit in the k-digit of a CDR or CDRF instruction. Whenever **FLO** is lit, **RLO** will also be lit. The following ASCII characters in the format column can be used to initiate format lockout:
 
-*   "**`**" = 1-8 punch (grave accent)
-*   "**:**" = 2-8 punch
-*   "**#**" = 3-8 punch
-*   "**@**" = 4-8 punch
-*   "**'**" = 5-8 punch (apostrophe)
-*   "**=**" = 6-8 punch
-*   "**"**" = 7-8 punch (double quote)
+  * `\`` = 1-8 punch (grave accent)
+  * `:` = 2-8 punch
+  * `\#` = 3-8 punch
+  * `@` = 4-8 punch
+  * `'` = 5-8 punch (apostrophe)
+  * `=` = 6-8 punch
+  * `"` = 7-8 punch (double quote)
 
 The **FS**_n_ lamps indicate the binary code for the currently-selected format band.
 
@@ -67,7 +66,9 @@ The **FORMAT COL** pull-down list specifies the card column from which the forma
 
 The **CLEAR** button clears the Input Unit and resets it to a default status. It does not, however, empty the input hopper.
 
-The **file-picker control** (with a button typically labeled **Browse...** or **Choose Files**) is used to select one or more text files from your local file system that will be loaded into the "input hopper" of the reader. You can select multiple files, one at a time, to stack them in the input hopper. In most browsers, you can also select multiple files at once, but the order in which the files will appear in the input hopper may be indeterminate. The control will display the name of the last single file loaded.
+The **SET ZS** button is used to configure zero-suppression columns on the output. See the [Output Unit Leading-Zero Suppression](#output-unit-leading-zero-suppression) section below for information on zero suppression for the IBM card machines and how to configure it in the retro-205 emulator.
+
+The **file-picker control** (with a button typically labeled **Browse...** or **Choose Files**) is used to select one or more text files from your local file system that will be loaded into the "input hopper" of the reader. You can select multiple files, one at a time, and stack them in the input hopper. In most browsers, you can also select multiple files at once, but the order in which the files will appear in the input hopper may be indeterminate. The control will display the name of the last single file loaded.
 
 The **INPUT HOPPER** progress bar below the file-picker control shows the relative amount of data left in the input hopper of the reader. The bar advances to its far right position each time a file is loaded into the reader. As cards are read, the bar diminishes to its left in proportion to the amount of data that has been read.
 
@@ -78,7 +79,9 @@ The area below the progress bar displays the last two cards that have been read,
 
 ## Cardatron Output Unit for Line Printer
 
-Output Units are used for both card punches and line printers. The user interface differs slightly between the two. Each printer device has a window that combines the controls for the Output Unit and the printer:
+Output Units are used for both card punches and line printers. The user interface differs slightly between the two.
+
+The emulator models the IBM 407 tabulator as the line printer. This device operates at 150 lines per minute. Each printer in the system configuration has a window that combines the controls for the Output Unit and the printer:
 
 ![Cardatron Output Unit for a Line Printer](images/CardatronOutputPrinter.png)
 
@@ -86,7 +89,7 @@ The **START** and **STOP** buttons control the ready status of the printer, simi
 
 The **OUT OF PAPER** button lights and the printer goes not-ready when it is "out of paper." The paper capacity is 150,000 lines -- about equivalent to a box of the pin-feed paper that was used with printers of the time. The output of the printer is held in memory so that it can be copied or saved later. The capacity limit prevents memory from being flooded endlessly with line images. When the limit is reached, the printer stops and this button lights. Clicking the button will allow one additional line to be printed each time it is clicked, but continuous operation of the printer will not resume until the output area is cleared by one of the two methods discussed below.
 
-The **FORM FEED** button performs two functions. The first is that clicking the button while the printer is in a not-ready status will simulate a form feed. The second is that clicking the button three times in succession while the printer is in a not-ready status will display a dialog box asking if you want to clear the output area. Make sure you have copied or saved any data from the output area you wish to keep before responding in the affirmative. This is one way to clear the output area and reset the end-of-supply condition discussed above.
+The **FORM FEED** button performs two functions. The first is that clicking the button while the printer is in a not-ready status will simulate a form feed. The second is that clicking the button three times in succession while the printer is in a not-ready status will display a dialog box asking if you want to clear the output area. Make sure you have copied or saved any data from the output area you wish to keep before responding in the affirmative. This is one way to clear the output area and reset the end-of-paper condition discussed above.
 
 The **CLEAR** button clears the Output Unit and resets it to a default status. It does not, however, clear the output area.
 
@@ -94,28 +97,28 @@ The **SM** (Start Machine) lamp lights while the printer is in the process of tr
 
 The **FS**_n_ lamps indicate the binary code for the currently-selected format.
 
-The **GREENBAR** checkbox controls whether the output area is formatted with greenbar shading, similar to that traditionally pre-printed on the pin-feed paper used with line printers. Untick this box if you plan to copy the printed output to another program or save it to a file. You can tick or untick this box at any time, even while the printer is operating.
+The **GREENBAR** checkbox controls whether the output area is formatted with greenbar shading, similar to that traditionally pre-printed on the pin-feed paper used with line printers. You can tick or untick this box at any time, even while the printer is operating.
 
 The **ALGOL GLYPHS** checkbox for the Output Unit controls which set of ANSI characters the emulator uses when outputting the internal 205 codes corresponding to the four characters discussed below. If the box is unticked, the commercial character set is used; if the box is ticked, the FORTRAN (scientific) set is used. This setting also can be changed at any time, even while the printer is operating.
 
 The IBM 407 print wheels had 48 characters plus the space. IBM offered print wheels with different character sets, which were used for different applications. The two that were most commonly used with the Cardatron were the standard commercial set (wheel configuration A) and the FORTRAN set (wheel configuration F). Wheel configuration A had the following characters:
 
-    {{{{0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ $#%.,-*/@&¤}}}}
+    0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ $#%.,-*/@&¤
 
-The "¤" glyph is termed the "lozenge". There are 47 glyphs shown above. A space, as with most impact printers, was generated by printing nothing in a column. The 48th print wheel position was another asterisk used by the 407 to replace leading zeroes in an amount for check protection (e.g., "$******123.45").
+The "¤" glyph is termed the "lozenge". There are 47 glyphs shown above. A space, as with most impact printers, was generated by printing nothing in a column. The 48th print wheel position was typically another asterisk used by the 407 to replace leading zeroes in an amount for check protection (e.g., `$******123.45`).
 
-Wheel configuration F substituted the following characters for use with FORTRAN and other "scientific" languages (such as Algol):
+Wheel configuration F substituted the following characters for use with FORTRAN and other "scientific" languages, such as Algol:
 
-  *   **&** : **+**
-  *   **#** : **=**
-  *   **%** : **(**
-  *   **¤** : **)**
+  *   `&` : `+`
+  *   `#` : `=`
+  *   `%` : `(`
+  *   `¤` : `)`
 
 See the _[IBM FORTRAN II General Information Manual](http://bitsavers.org/pdf/ibm/fortran/F28-8074-3_FORTRANII_GenInf.pdf)_, Appendix B, for more information on these character sets.
 
 Below the checkboxes is the **SUPPLY REMAINING** progress bar, which shows the relative output capacity remaining from the 150,000-line limit. The bar will diminish to the left as lines are printed.
 
-The output area occupies the remainder of the window, showing the data as it is being printed. Lines scroll off the top of this area, but are retained in the browser's memory. When the printer is not operating, you can scroll back to view earlier lines and copy them for pasting into another program. The output area is an HTML frame, and many browsers will allow you to save the text directly from it to a file on your local workstation.
+The output area occupies the remainder of the window, showing the data as it is being printed. Lines scroll off the top of this area, but are retained in the browser's memory. When the printer is not operating, you can scroll back to view earlier lines and copy them for pasting into another program. The output area is an HTML frame. Many browsers will allow you to save the text directly from it to a file on your local workstation.
 
 Another option for capturing the text that has been printed is to double-click anywhere in the output area. As with the output areas for the Flexowriter and paper-tape punch, this will do two things:
 
@@ -127,22 +130,24 @@ Double-clicking the output area can be done at any time, even while the printer 
 
 ## Cardatron Output Unit for Punched Cards
 
-Like printer devices, each card punch device has a window that combines the controls for the Output Unit and the punch:
+The emulator models the IBM 523 summary card punch. This device operates at 100 cards per minute. Like printer devices, each card punch device has a window that combines the controls for the Output Unit and the punch:
 
 ![Cardatron Output Unit for Punched Cards](images/CardatronOutputPunch.png)
 
-The layout and operation of this window is identical to that for printer devices, except that it does not contain the **GREENBAR** checkbox, and green shading is never applied to the output area. The capacity limit of the output area for a card punch is 150,000 cards.
+The layout and operation of this window is similar to that for printer devices, except that it does not contain the **GREENBAR** checkbox, and green shading is never applied to the output area. The **OUT OF CARDS** and **RUNOUT CARDS** buttons function equivalently to the **OUT OF PAPER** and **FORM FEED** buttons for a printer device.
+
+The capacity limit of the output area for a card punch is 150,000 cards.
 
 
 ## Output Unit Leading-Zero Suppression
 
 For Cardatron printer and punch devices, leading-zero suppression was done by means of plugboard wiring on the IBM card machine. As described in the blog post for [Knuth's Algol-58 compiler](http://datatron.blogspot.com/2015/11/knuths-algol-58-compiler.html), the behavior of zero suppression on these IBM machines worked in a non-obvious way. Pins on the IBM machine's plugboard identified columns on the output record where zero suppression was to begin. Suppression continued in the columns to the immediate right until a character was encountered that has a "numeric" punch in its card code. At that point, further zero suppression was discontinued until the next column identified for zero suppression, if any, was encountered.
 
-The curious part of this arrangement was the definition of a numeric punch. An IBM card consisted of 80 columns and 12 rows. The top three rows (designated as 12 \[+], 11\ [-], and 0) were termed the "zone" punches. The bottom three rows (designated 1 through 9) were termed the "numeric" punches. Thus, 0 was considered to be a _zone_, not a _numeric_ punch. Many characters in the IBM card code were represented by a combination of zone and numeric punches -- the letter "D" is represented by a 12-4 punch and "$" by an 11-3-8 punch, for example. If a column held a character that has a numeric punch in its card code, that character would discontinue zero suppression.
+The curious part of this arrangement was the definition of a numeric punch. An IBM card consisted of 80 columns and 12 rows. The top three rows (designated as 12 \[+], 11 \[-], and 0) were termed the "zone" punches. The bottom three rows (designated 1 through 9) were termed the "numeric" punches. Thus, 0 was considered to be a _zone_, not a _numeric_ punch. Many characters in the IBM card code were represented by a combination of zone and numeric punches. For example, the letter "T" is represented by a 0-4 punch and "$" by an 11-3-8 punch. If a column held a character that has a numeric punch in its card code, that character would discontinue zero suppression.
 
 There are only four characters in the IBM card code used with the Type 407 and 523 devices that do not have numeric punches: "&" or "+" (12 punch), "-" (11 punch), "0" (0 punch), and blank (no punches). Thus, as long as columns in a zero-suppression sequence had one of these character codes, suppression would continue, and those columns would be changed to blanks. Of course the way blanks are generated on a card or line of print is to punch or print nothing at all, so zero suppression was effectively output suppression for those columns.
 
-The emulator does not attempt to emulate the IBM devices themselves. Instead, it attempts to perform leading-zero suppression similar to the way it was typically done for 205 applications. To configure the columns in which zero-suppression is to start, there is a button on the control panel for line printers and card punches, labeled **SET ZS**:
+The emulator does not attempt to emulate the plugboard functionality of the IBM devices. Instead, it attempts to perform leading-zero suppression similar to the way it was typically used for 205 applications. To configure the columns in which zero-suppression is to start, there is a button on the control panel for line printers and card punches, labeled **SET ZS** (for **Z**ero **S**uppress):
 
 ![Cardatron Output Device SET ZS Button](images/CardatronOutputPrinter.png)
 
@@ -161,7 +166,7 @@ One of the more common uses of a card reader on the 205 was loading program obje
 
 Standard practice was to create object decks so that they could be loaded using the hard-wired format band number 6, since this did not require any of the five programmable format bands to be loaded first. Therefore, there needs to be a "6" in some column of each card, and the typical choice is column 1.
 
-A common practice, though, was to punch 6s in columns 1-3\. Format band 6 read seven full, 11-digit words (backwards, in the Cardatron's peculiar manner) from columns 4-80, plus only the low-order three digits of a word from columns 1-3\. That partial word was of very limited use when loading an object deck, so filling those three columns with 6s allows the deck to be loaded with the Cardatron Input Unit set to select the format from any of those columns.
+A common practice, though, was to punch 6s in columns 1-3\. Format band 6 read seven full, 11-digit words (backwards, in the Cardatron's peculiar manner) from columns 4-80, plus only the low-order three digits of a word from columns 1-3\. That partial word was of very limited use when loading an object deck, so filling those columns with 6s allows the deck to be loaded with the Cardatron Input Unit configured to select the format from any of those three columns.
 
 A well-designed object deck was also self-locating in memory. The first word read from the first card (i.e., the one in columns 72-80) typically had a sign with a value in the 4-7 range, indicating an instruction to be executed rather than a word to be read into memory. The address in that instruction would specify where in memory the program should start. See the write-up on the [three-card memory-clear program](https://github.com/pkimpel/retro-205/blob/master/software/Demos/Fast%20Drum%20Zero%20Program--Decoded.pdf) for a good example of how this was done.
 
@@ -172,7 +177,15 @@ To load an object deck, perform the following steps in the order listed:
   3. Use the file picker control on the reader to select the text file containing the object deck from your local system.
   4. Click the **START** button on the reader. The reader should feed the first card image and the **FS**_n_ lamps should indicate format number 6.
 
-The reader is now ready, but the initial CDR (44) instruction to command the reader must be entered into the processor manually. This could not be done easily on the Supervisory Panel, as the Cardatron unit number is sensed from the third digit in the instruction word, and that digit is not represented in the C register. Therefore, you need to go to the Control Console and do the following:
+The reader is now ready, but the initial CDR (44) instruction to command the reader must be entered into the processor manually. This could not be done easily on the Supervisory Panel, as the Cardatron unit number is sensed from the third digit in the instruction word, and that digit is not represented in the C register.
+
+The simplest method to inject a CDR instruction is to click the **INPUT SETUP** button on the Cardatron Control Unit. The unit number in the instruction was determined by a switch in the Control Unit. In the emulator, this is always Input Unit 1. Load the deck into the reader using the four steps above. Then do the following:
+
+  1. Click **GENERAL CLEAR** on the Cardatron Control Unit. This has the same effect as clicking the **CLEAR** button on one of the consoles.
+  2. Click **INPUT SETUP** on the Cardatron Control Unit. This will preset the processor for a CDR (44) instruction for Input Unit 1 and memory address 0000.
+  3. Click **START** on the Supervisory Panel or **CONT** on the Control Console to start the load.
+
+A less convenient method is to use the Control Console:
 
   1. Press the **CLEAR** button to clear the processor.
   2. Set the **INPUT** knob on the right side of the Console panel to **KEYBOARD**.
@@ -180,15 +193,9 @@ The reader is now ready, but the initial CDR (44) instruction to command the rea
   4. On your workstation's keyboard, enter: `6 0010 44 0000` (without the spaces) and press Enter. This will read one card from Input Unit 1 to address 0000. If loading from a different unit, change the _1_ in the forth digit from the left to the appropriate unit number.
   5. The load deck should relocate that 0000 address and include additional instruction words to read the remainder of the cards automatically.
 
-As a simpler alternative, you can use the **INPUT SETUP** button on the Cardatron Control Unit. This only works if loading from Input Unit 1, however. Load the deck into the reader using the first four steps above. Instead of the five-step method for entering the card-read instruction immediately above, do the following:
-
-  1. Click **GENERAL CLEAR** on the Cardatron Control Unit.
-  2. Click **INPUT SETUP** on the Cardatron Control Unit. This will preset the processor for a CDR (44) instruction for Input Unit 1 and address 0000.
-  3. Click **START** on the Supervisory Panel or **CONT** on the Control Console to start the load.
-
 Depending on how the load deck is constructed, it may be possible to place a data deck for the program in the reader after the load deck so that the data will be available immediately to the program. The two conditions that may permit this are:
 
   * Format of the data cards must be sensed from the same column as the Input Unit used to load the program.
   * If the program must load one or more input format bands (typically the case), those bands must be loaded before the card reader is able to read the first data card. One way this can be done is to have the last card of the load deck put the reader in reload-lockout to prevent the first card in the data deck from being read automatically by the Input Unit. The initialization code in the program could then load the format band(s) in the Input Unit, maintaining reload-lockout until the CDRF (48) instruction for the last band to be loaded. The last (or only) CDRF releases reload-lockout, allowing the first card to be read asynchronously by the Input Unit with the appropriate format band now correctly loaded.
 
-If at either of these conditions could not be met, then the load deck should be loaded and read separately. Once the reader is empty and the program has loaded its input format band(s), the data deck can be loaded into the reader.
+If either of these conditions cannot be met, then the load deck should be loaded and read separately. Once the reader is empty and the program has loaded its input format band(s), the data deck can then be loaded into the reader.

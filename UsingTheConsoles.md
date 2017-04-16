@@ -1,9 +1,7 @@
 # Using the 205 Control Consoles
 
-**UNDER CONSTRUCTION**
 
-
-The ElectroData/Burroughs 205 had two control consoles. The main console, termed the Supervisory Panel or Maintenance Panel, was part of the mainframe cabinet housing the system's CPU. Below this was a secondary panel, termed the Sub-Maintenance panel, which was usually hidden, stored behind a fold-down shelf. This secondary panel was designed primarily for circuit-level diagnostics and testing, and is not implemented by the retro-205 emulator.
+The ElectroData/Burroughs 205 had two control consoles. The main console, termed the Supervisory Panel or Maintenance Panel, was part of the mainframe cabinet housing the system's CPU. Below this was a secondary panel, termed the Sub-Maintenance panel, which was usually hidden, and stored behind a fold-down shelf. This secondary panel was designed primarily for circuit-level diagnostics and testing, and is not implemented by the retro-205 emulator.
 
 The second console, termed the Control Console or Programmer's Console, was housed in a desk-like structure. The panel on this console repeated many of the registers and indicators of the Supervisory Panel. It also had a number of controls and indicators designed to support running and debugging of programs. This console was optional for systems that did not include paper-tape equipment or the Flexowriter typewriter, but most systems had it.
 
@@ -16,7 +14,7 @@ The Supervisory Panel is the main control panel for the system. In the retro-205
 
 The upper portion of this panel shows the registers and major control toggles (flip-flops) for the system. The lower portion has switches and buttons to control the system, along with some additional lamps showing the system's status.
 
-The entire portion in the lower-left portion of the panel labeled **TEST SYSTEM** is inactive. You can play with the buttons and switches, but they don't do anything. These controls manipulated the low-level electronics of the system for testing and maintenance, but the emulator does not operate at that low a level. The **AUDIBLE ALARM** switch is also non-functional at present.
+The entire lower-left portion of the panel labeled **TEST SYSTEM** is inactive. You can play with the buttons and switches, but they don't do anything. These controls manipulated the low-level electronics of the system for testing and maintenance, but the emulator does not operate at that low a level. The **AUDIBLE ALARM** switch is also non-functional at present.
 
 One set of controls that functions somewhat differently from a real 205 are the power **ON** and **OFF** buttons below the **DC** caption and above and below the green lamp to the right of the **TEST SYSTEM** controls.
 
@@ -25,7 +23,7 @@ One set of controls that functions somewhat differently from a real 205 are the 
 
 The panel on a real 205 had arrays of small push-buttons mirroring the neon lamps. These buttons were used to set or reset individual bits in the registers. To save space on the display, the emulator eliminates these arrays of buttons. Instead, you set bits in the registers by clicking the lamps themselves. Each click on a lamp toggles the state of the corresponding bit in the system.
 
-The displays for the A, B, C, D, and R registers on this panel accurately reflect the contents of their registers. Most of the toggles in the CONTROL register display, however, are not actually used by the emulator in its internal execution of instructions, as most of those toggles affect machine state at a level below which the emulator operates. The emulator makes an attempt to set those toggles somewhat realistically for the purpose of creating an interesting display, but the lamp activity in that register is mostly just for show.
+The displays for the A, B, C, D, and R registers on this panel accurately reflect the internal system state. Most of the toggles in the CONTROL register display, however, are not used by the emulator in its internal execution of instructions, as most of those toggles represent machine state at a level below which the emulator operates. The emulator makes an attempt to set those toggles somewhat realistically for the purpose of creating an interesting display, but the lamp activity in that register is mostly just for show.
 
 The remainder of the switches, buttons and lights work as they would have on a real 205\. There is a good description of this panel and its use in the _[Handbook of Operating Procedures for the Burroughs 205](http://bitsavers.org/pdf/burroughs/electrodata/205/3044-A_B205_Operating_Procedures_Jun60.pdf)_ at bitsavers.org. The following is a summary of these controls and indicators.
 
@@ -37,7 +35,7 @@ This portion of the panel holds status and alarm indicators for the processor:
 
 **SECTOR**: This lamp is lit and the processor halts when the sector timing track on the drum is out of sync with the sector address counter in the processor. This never happens with the emulator.
 
-**CONTROL**: This lamp is lit when the processor executes a STOP (08) instruction or it halts due to overflow (in which case the **OVERFLOW** lamp is also on). The lamp is turned off when the **START** button on this panel is clicked, the **CONT** (continuous) button on the Control Console is clicked, or the reset button below the lamp is clicked.
+**CONTROL**: This lamp is lit when the processor executes a STOP (08) instruction, halts due to overflow (in which case the **OVERFLOW** lamp is also on), or is manually halted from one of the consoles. The lamp is turned off when the **START** button on this panel is clicked, the **CONT** (continuous) button on the Control Console is clicked, or the reset button below the lamp is clicked.
 
 **F.C.**: This lamp is lit and the processor halts when a "Forbidden Combination" is detected in one of the registers. A Forbidden Combination is any digit with a binary value greater than nine (i.e., hexadecimal values A-F). Since the 205 did not do parity checking, this served as a basic integrity check on the data. The hardware checked for these bit patterns as digits shifted through the low-order digit in the registers, but the emulator checks for them as digits go through the decimal adder -- almost, but not quite the same thing. Forbidden Combinations in the emulator are rare. They are usually caused by invalid input data, especially in magnetic tape image files. In the past they have also occurred due to bugs in the emulator.
 
@@ -84,7 +82,7 @@ The lamps in this portion of the panel reflect internal toggles that control the
 
 **ACT**: This lamp is lit when any memory access is in process.
 
-**ACCESS**: This lamp is lit when address coincidence on the memory drum has been achieved and the transfer can begin. In the emulator, which models the drum as a Javascript array, there is no noticeable delay for address coincidence, so **ACT** and **ACCESS** always appear to act in tandem.
+**ACCESS**: This lamp is lit when address coincidence on the memory drum has been achieved and the transfer can begin. In the emulator, which models the drum in your workstation's memory, there is no noticeable delay for address coincidence, so **ACT** and **ACCESS** always appear to act in tandem.
 
 **L/M**: This lamp is lit when the main portion of the memory drum is being accessed.
 
@@ -99,13 +97,15 @@ The lamps in this portion of the panel reflect internal toggles that control the
 
 # Control Console
 
-The Control Console is infamous for its appearance as a prop in TV shows such as _Lost in Space_ and _Batman_, and in movies such as _Angry Red Planet_ and _Fantastic Voyage_. It has something of a cult following due to that film exposure. For most 205 operational purposes, you can do the same things from the Control Console you can from the Supervisory Panel, just in a different way. There are a few things that can be done only from the Control Console.
+The Control Console is infamous for its appearance as a prop in TV shows such as _Lost in Space_ and _Batman_, and in movies such as _Angry Red Planet_ and _Fantastic Voyage_. It has something of a cult following due to that film exposure.
+
+For most 205 operational purposes, you can do the same things from the Control Console you can from the Supervisory Panel, just in a different way. There are a few things that can be done only from the Control Console.
 
 ![205 Control Console](images/ControlConsole.png)
 
-This panel echoes the major registers and status lamps on the Supervisory Panel. It also has switches and knobs to control breakpoint stops and selection of the paper-tape and Flexowriter I/O devices. This panel is also nicely described in the _Operation Procedures_ manual cited above.
+This panel echoes the major registers and status lamps on the Supervisory Panel. It also has switches and knobs to control breakpoint stops and selection of the paper-tape and Flexowriter I/O devices. This panel is also nicely described in the _[Operating Procedures](http://bitsavers.org/pdf/burroughs/electrodata/205/3044-A_B205_Operating_Procedures_Jun60.pdf)_ manual.
 
-Unlike the Supervisory Panel, and in keeping with the way the 205 worked, the neon lamps for the registers on the Control Console do not respond to clicks. Registers can be set from this console can only through the numeric keypad when the **INPUT** knob is in the **KEYBOARD** position.
+Unlike the Supervisory Panel, and in keeping with the way the 205 worked, the neon lamps for the registers on the Control Console do not respond to clicks. Registers can be set from this console only through the numeric keypad when the **INPUT** knob is in the **KEYBOARD** position.
 
 The circular knobs on this panel respond to clicks. Each click advances the knob to its next position. When the knob reaches its end position, subsequent clicks move the knob in the reverse direction.
 
@@ -113,7 +113,7 @@ The circular knobs on this panel respond to clicks. Each click advances the knob
 
 The **IDLE**, **CONTROL**, **OVERFLOW**, **EXECUTE**, and **FETCH** lamps have the same meaning on the Control Console as they do on the Supervisory Panel. The **CLEAR** and **OVERFLOW RESET** buttons also have the same functions as on the Supervisory Panel.
 
-The **FC/SA** lamp is a combination of the **F.C.** and **SECTOR** alarm lamps on the Supervisory Panel. Either alarm condition will cause this lamp to light.
+The **FC/SA** lamp is a combination of the **F.C.** and **SECTOR** alarm lamps on the Supervisory Panel. Either alarm condition will cause this lamp to light. Sector alarms do not occur in the emulator, and Forbidden Combination alarms are very unusual.
 
 As with the Supervisory Panel, the **AUDIBLE ALARM** switch on the Control Console is presently non-functional.
 
@@ -139,7 +139,7 @@ Both the Supervisory Panel and Control Console update approximately every 50ms t
 
 ## BREAKPOINT Controls
 
-This section of the Control Console panel controls detection of breakpoints in the software and the skipping of selected instructions. The controls act on certain bits of an instruction word. The format for a 205 instruction word is:
+This section of the Control Console panel controls detection of breakpoints in the software and the skipping of selected instructions. The controls act on certain bits of an instruction word. The general format for a 205 instruction word is:
 
 > _s vvvp cc aaaa_
 
@@ -149,13 +149,13 @@ The breakpoint digit is used in conjunction with the **BREAKPOINT** knob and the
 
 If a 1-bit in the low-order three bits of this mask matches the setting of the **BREAKPOINT** knob, the processor will halt after the execution of that instruction and the **BKPT** lamp will be lit. For example, if the breakpoint digit is 6 (with the 2- and 4-bits thus being 1), the processor will stop after this instruction is executed if the **BREAKPOINT** knob is set to the **2** or the **4** position. The program can be restarted by pressing the **CONT** or **STEP** buttons. Thus the programmer can place breakpoint halts in the program by setting appropriate bits in the breakpoint digit of selected instruction words, but only activate those breakpoints if the knob is set to match those bits.
 
-If the 8-bit in the mask is a 1 and the **SKIP** switch is on, the processor will skip execution of that instruction. It does that by remaining in the Fetch cycle rather than switching to the Execute cycle for that instruction, thus advancing to the next instruction in sequence immediately. This feature was often used like a sense switch to alter program flow while the program was running.
+If the 8-bit in the mask is a 1 and the **SKIP** switch is on, the processor will skip execution of that instruction. It does so by remaining in the Fetch cycle rather than switching to the Execute cycle for that instruction, thus advancing to the next instruction in sequence immediately. This feature was often used like a sense switch to alter program flow while the program was running.
 
 If both the breakpoint and skip conditions are met for a particular instruction word (a breakpoint digit value of 9 is the only case where this can occur), execution of that instruction will be skipped, but the processor will halt at the end of the current Fetch cycle. Restarting the processor will fetch the next instruction in sequence.
 
 ## Flexowriter and Paper-Tape Controls
 
-In addition to serving as a control panel for the system, the Control Console also held interface circuits for the Flexowriter typewriter and paper-tape devices. Connections for these devices passed through the Console. Knobs on the Console panel controlled the routing of input and output data between the processor and these devices.
+In addition to serving as a control panel for the system, the Control Console also held interface circuits for the Flexowriter typewriter and paper-tape devices. Connections for these devices passed through the Console. Knobs on the Console panel controlled the routing of input and output data between the processor and the devices.
 
 The **OUTPUT** knob at the lower-left corner of the panel controls the destination of output from the Paper Tape Write (PTW, 03) and Paper Tape Write Format (07, PTWF) instructions. This knob has three positions:
 
@@ -178,7 +178,7 @@ With a real 205, executing one of the paper-tape input instructions caused the s
   * **PAPER TAPE READER** will light if the knob is in the **MECH. READER** or **OPTICAL READER** position.
   * **KEYBOARD** will light if the knob is in the **KEYBOARD** position.
 
-When reading data from the keyboard, the Control Console window must have the focus in the browser (i.e., that window's title bar must be highlighted) in order for keystrokes to be recognized. Input from the keyboard can be terminated by pressing either the "F" key or the Enter key.
+When reading data from the keyboard, the Control Console window must have the focus in the browser, i.e., that window's title bar must be highlighted. Input from the keyboard can be terminated by pressing either the "F" key or the Enter key.
 
 For more information on the Flexowriter, Typewriter Control Unit, paper tape devices, and the keyboard, please see the [[Using the Flexowriter and Paper Tape|UsingTheFlexAndPaperTape]] page.
 
@@ -187,7 +187,7 @@ For more information on the Flexowriter, Typewriter Control Unit, paper tape dev
 
 The preceding introduction should give you enough information to load the 205 emulator into your browser and operate its controls. Then what?
 
-There are several 205 programs that have been written or recovered as part of this emulator effort, and are available in the **`[software/](https://github.com/pkimpel/retro-205/tree/master/software)`** directory of the emulator's GitHub repository. Instructions for loading and running these programs are in `README` files in those directories, as well as in separate wiki pages and posts on [Tom Sawyer's 205 and 220 Blog](https://datatron.blogspot.com).
+There are several 205 programs that have been written or recovered as part of this emulator effort, and are available in the [software/](https://github.com/pkimpel/retro-205/tree/master/software) directory of the emulator's GitHub repository. Instructions for loading and running these programs are in `README` files in those directories, as well as in separate wiki pages and posts on [Tom Sawyer's 205 and 220 Blog](https://datatron.blogspot.com).
 
 Just to give the emulator something to do out of the box (i.e., make the lights blink), the emulated memory is pre-loaded a few small demo programs. The starting address for each of these programs is:
 
@@ -202,7 +202,7 @@ To run one of these programs from the Supervisory Panel:
   1. Click the **CLEAR** button.
   1. Make sure the **LOCK/NORMAL** switch is set to **NORMAL** and the **STEP/CONTINUOUS** switch is set to **CONTINUOUS**.
   1. Enter a Change Unconditional (branch) op code (20) in the **ORDER** field of the C register, and the starting address in the **ADDRESS** field of the C register. Simply click the lamps in the registers to set the appropriate bit patterns.
-  1. All digits are in BCD, with the low-order bit of the digits in the bottom row of the register lamps. The value of the **CONTROL COUNTER** field of the C register is immaterial.
+  1. All digits are in BCD, with the low-order bit of the digits in the bottom row of the register lamps. The value in the **CONTROL ADDRESS** field of the C register is immaterial.
   1. Make sure the **EXECUTE** lamp on the panel is lit; if it is not, press the button below it to switch the processor to the Execute cycle.
   1. Press the **START** button to begin execution.
 
@@ -216,10 +216,10 @@ Alternatively, you can start one of these programs from the Control Console as f
   1. Click the **CLEAR** button.
   1. Make sure the **INPUT** knob on the Control Console is set to **KEYBOARD**.
   1. Click the **CONT** button on the Control Console. The orange **KEYBOARD** annunciator below the **INPUT** knob should light.
-  1. Make sure the Control Console window has the focus in your browser. If not, click the title bar to give it the focus. The keyboard will not function if this window does not have the focus.
-  1. On your workstation keyboard, enter the following 11 digits: 6000020_xxxx_, where _xxxx_ is the starting address of the program you wish to run. You will see the digits shift into the D register as you type. If you make a mistake, just start over -- the earlier digits will simply shift off the left end of the D register as you key in a complete word.
+  1. Make sure the Control Console window has the focus in your browser. If not, click the title bar to give it the focus. The emulator will not recognize keystrokes if this window does not have the focus.
+  1. On your workstation keyboard, enter the following 11 digits, but without the spaces: **6 0000 20 xxxx**, where _xxxx_ is the starting address of the program you wish to run. You will see the digits shift into the D register as you type. If you make a mistake, just start over with the first digit -- the earlier digits will simply shift off the left end of the D register as you continue to type.
   1. Press the Enter key on your workstation keyboard to start the program.
 
 The sign digit of 6 you entered causes the word in the D register to be interpreted as an instruction rather than as data. With the exception of the sign digit, this is the same Change Unconditional instruction described above for the Supervisory Panel.
 
-All of these programs, except Hello World, run continuously until they are halted by either flipping the **STEP/CONTINUOUS** switch to **STEP**, pressing **CLEAR**, or powering off the emulator. Hello World prints its message once and then halts with the **CONTROL** and **IDLE** lamps lit.
+All of these programs, except Hello World, run continuously until they are halted by either flipping the **STEP/CONTINUOUS** switch to **STEP** on the Supervisory Panel, clicking **STOP** on the Control Console, pressing **CLEAR**, or powering off the emulator. Hello World prints its message once and then halts with the **CONTROL** and **IDLE** lamps lit.

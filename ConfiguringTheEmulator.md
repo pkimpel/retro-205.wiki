@@ -1,9 +1,7 @@
 # Configuring the retro-205 Emulator #
 
-**UNDER CONSTRUCTION **
 
-
-Initially, the retro-205 emulator had a fixed configuration of peripheral devices. Starting in version 0.06, a configuration interface was implemented that allows you to change the default configuration and choose the peripherals you want to have.
+This page describes how to configure peripheral devices for the emulator.
 
 
 ## The Configuration Window
@@ -25,7 +23,9 @@ This window has three areas for selection of Console Units, Cardatron Units, and
 
 The configuration data for the emulator is saved using an HTML5 feature known as Local Storage, implemented in Javascript by the `window.localStorage` object. Local Storage is supported by reasonably recent versions of all the major browsers. It allows a web page to store information that will persist across browser sessions and workstation restarts. For example, Firefox stores this data in a SQLite data base on your local disk drive.
 
-Data in Local Storage is subject to the browser's [same-origin policy](https://en.wikipedia.org/wiki/Same-origin_policy), meaning that separate copies of the data are maintained for each combination in a URL of scheme (http/https), host name, and port number. Thus, if you are accessing the emulator on two different web sites, you will have a different copy of the configuration data for each one. The host name is taken literally -- you can access the emulator on my hosting site either at http://**www.**phkimpel.us/ElectroData-205/ or at http://phkimpel.us/ElectroData-205/. Both URLs will access the same physical files on the server, but those are different origins as far as the browser is concerned. In addition, Local Storage data is maintained differently by different browsers, so Firefox and Google Chrome, for example, will have separate copies of Local Storage data.
+Data in Local Storage is subject to the browser's [same-origin policy](https://en.wikipedia.org/wiki/Same-origin_policy), meaning that separate copies of the data are maintained for each combination in a URL of scheme (http/https), host name, and port number. Thus, if you are accessing the emulator on two different web sites, you will have a different copy of the configuration data for each one.
+
+The host name is taken literally. For example, you can access the emulator on the hosting site either at http://www.phkimpel.us/ElectroData-205/ or at http://phkimpel.us/ElectroData-205/. Both URLs will access the same physical files on the server, but those are different origins as far as the browser is concerned. In addition, Local Storage data is maintained differently by different browsers, so if you use the emulator with, say, Firefox and Google Chrome, each browser will have a separate copy of Local Storage data.
 
 When you first run the emulator in your browser, the emulator will recognize that no configuration data is present, and will automatically create a default configuration for you.
 
@@ -51,7 +51,7 @@ The following sections discuss the areas of the System Configuration window and 
 
 The Control Console is the easiest section to configure. There are three checkboxes to specify whether you want the Flexowriter, paper-tape reader, and paper-tape punch. Any combination of these may be included or excluded from the configuration. The decimal-only keyboard is always present in the configuration, and thus is not represented in the configuration window.
 
-The 205 had two physical paper-tape readers, the slow-speed mechanical reader that was part of the Flexowriter, and a high-speed optical reader. Both are implemented as one unit in the emulator, with the **INPUT** knob on the Control Console selecting the speed at which the device will operate. Similarly, the 205 had two paper-tape punches, one part of the Flexowriter (punch output was a by-product of printing), and a separate high-speed unit. The emulator supports only the high-speed punch.
+The 205 had two physical paper-tape readers, the slow-speed mechanical reader that was part of the Flexowriter, and a high-speed optical reader. Both are implemented as one unit in the emulator, with the **INPUT** knob on the Control Console selecting the speed at which the device will operate. Similarly, the 205 had two paper-tape punches, one part of the Flexowriter (punch output was a byproduct of printing), and a separate high-speed unit. The emulator supports only the high-speed punch.
 
 Note that if you exclude one of the Console units from the configuration and then attempt to address that unit with a console I/O instruction, the processor will hang on the I/O, waiting for the device to respond. Generally, the only way out of this situation is to clear the system and start over. This is apparently the way a real 205 behaved.
 
@@ -76,11 +76,11 @@ The 205 supported two types of magnetic tape devices, the Model 544 DataReader (
 
 Magnetic tape units are identified in two ways. Each of the ten possible units is assigned a letter (A-J) that defines its physical connection to the system. In addition, the drives each have a ten-position switch that specifies their "unit designate." This switch was set by the computer operator. Tape instructions in the Processor addressed units by their designate number, 1-9 plus 0 (for 10), not by their physical unit designation.
 
-The System Configuration window allows you to specify the type of unit for each of the ten physical connections to the system. You also specify the _initial_ unit designate for each of the devices on the configuration window. This can be changed on the individual units once the emulator has initialized and the unit windows are displayed. Changes made on the unit windows will now be recorded in the configuration data and persisted across browser sessions.
+The System Configuration window allows you to specify the type of unit for each of the ten physical connections to the system. You also specify the _initial_ unit designate for each of the devices on the configuration window. This can be changed on the individual units once the emulator has initialized and the unit windows are displayed. Changes made on the unit windows will be recorded in the configuration data and persisted across browser sessions.
 
 Each unit also has checkboxes on the configuration window to specify the initial state of three switches on the individual unit windows:
 
-*   **REMOTE**: If this switch is on and a tape is loaded in the drive, the unit will be in a ready condition and can be addressed by the Processor. The switch must be in **LOCAL** in order to load or unload tapes, or to manually rewind the tape.
+*   **REMOTE**: If this switch is on and a tape is loaded in the drive, the unit will be in a ready condition and can be addressed by the Processor. The switch must be in **LOCAL** in order to load or unload tapes, or to manually rewind the tape. Note, however, the emulator currently overrides this setting during initialization and forces this switch to the **LOCAL** position.
 *   **REWIND-READY**: If this switch is on and **REMOTE** is also on when a tape finishes rewinding, the unit will be in a ready condition. This setting will be ignored by DataFile units, which do not support programmatic rewind.
 *   **NOT-WRITE**: if this switch is on, the unit is inhibited from writing to the tape.
 

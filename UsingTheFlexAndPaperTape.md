@@ -1,21 +1,21 @@
 # Using the Flexowriter and Paper Tape
 
-**UNDER CONSTRUCTION**
-
 
 ## Flexowriter and Typewriter Control Unit
 
-The Flexowriter was a heavy-duty electric typewriter used by many early computer systems. It also had a built-in paper-tape reader and punch. The emulator models the typewriter and reader, but not the punch (although see the discussion of the high-speed punch below). There were actually two models of Flexowriter, one used with the Datatron 204 and earlier systems that did not have a Cardatron, and one that was modified for the 205 to use the same character codes as the Cardatron. The emulator models the Cardatron version.
+The Flexowriter was a heavy-duty electric typewriter used by many early computer systems. It also had a built-in paper-tape reader and punch. The emulator models the typewriter and reader, but not the punch -- although see the discussion of the high-speed punch below.
+
+There were two models of the Flexowriter, one used with the Datatron 204 and earlier systems that did not have a Cardatron, and one that was modified for use with the 205 so that it could operate with the same character codes as the Cardatron. The emulator models the Cardatron version.
 
 ![205 Flexowriter and TCU](images/Flexowriter.png)
 
-Associated with the Flexowriter was a box of relay logic known as the Typewriter Control Unit (TCU) that could perform limited formatting, outside of program control, for data printed by the 205\. Basically, it could insert tabs or spaces between words as they were printed, insert a carriage return after a specified number of words on a line, double-space between groups of a specified number of lines, and optionally halt the computer after a specified number of groups were printed (e.g., to change the paper in the printer).
+Associated with the Flexowriter was a box of relay logic known as the Typewriter Control Unit (TCU) that could perform limited formatting of data printed by the 205\. It could insert tabs or spaces between words as they were printed, insert a carriage return after a specified number of words on a line, double-space between groups of a specified number of lines, and optionally halt the computer after a specified number of groups were printed (e.g., to change the paper in the printer).
 
-The emulator fully supports the TCU. It cannot be powered off, but it can be effectively disabled (and thus permit all formatting to be under program control) by setting the **GROUPING | COUNTERS** switch to the **OFF-OFF** (middle) position. See the _[Handbook of Operating Procedures for the Burroughs 205](http://bitsavers.trailing-edge.com/pdf/burroughs/electrodata/205/3044-A_B205_Operating_Procedures_Jun60.pdf)_ manual for details.
+The emulator fully supports the TCU. It cannot be powered off, but it can be effectively disabled (and thus permit all formatting to be under program control) by setting the **GROUPING | COUNTERS** switch to the **OFF-OFF** (middle) position. See the _[Handbook of Operating Procedures for the Burroughs 205](http://bitsavers.org/pdf/burroughs/electrodata/205/3044-A_B205_Operating_Procedures_Jun60.pdf)_ manual for details.
 
-A patch panel on the back of the TCU allowed some interesting routing of data both from the processor during on-line operations, and among the devices during off-line operations. See page 5-5 in the _Operating Procedures_ manual above for details.
+A patch panel on the back of the TCU allowed some interesting routing of data both from the processor during on-line operations, and among the devices during off-line operations. See page 5-5 in the _Operating Procedures_ manual above for details, but note that the emulator does not support any of the patch panel functions.
 
-The Flexowriter window can be resized like any other window, and the "paper" area will resize with it. Lines that scroll off the visible portion of the paper area are retained in memory, and can be viewed by scrolling the paper area. The maximum capacity of the paper area is 15,000 lines (about 250 pages -- 25 hours of printing). Printing beyond this capacity will cause the oldest lines to be discarded.
+The Flexowriter window can be resized like any other window, and the "paper" area will resize with it. Lines that scroll off the visible portion of the paper area are retained in memory, and can be viewed by scrolling back the paper area. The maximum capacity of the paper area is 15,000 lines (about 250 pages -- 25 hours of printing). Exceeding this capacity will cause the oldest lines to be discarded.
 
 You can save or print the contents of the paper area by double-clicking anywhere in the text of that area. A new, temporary window will open, the entire contents of the paper area will be copied to that new window, and the paper area in the Flexowriter will be cleared. From the temporary window, you can print or save the text using the normal facilities your browser provides for that purpose. When you are finished with it, simply close the temporary window.
 
@@ -35,7 +35,7 @@ You prepare a "paper tape" for the emulator as an ordinary text file. Each line 
 
 Only the decimal digits 0-9 are significant within a line; all other characters are simply ignored. A 205 word consists of 11 digits (sign plus 10 numeric digits). These are read left-to-right, with the sign in the leftmost position. If fewer than 11 digits appear on a line, the digits will be stored in the word right-justified over zeros. If more than 11 digits appear on a line, only the rightmost 11 will be used.
 
-To load a "tape" into the reader, click the **Browse...** or **Choose File...** button on the window's file picker control and select the desired file from your local file system. You can also select multiple files at one time. The content of all of those files will be concatenated in the reader, although the order in which they will appear depends on the browser and operating system. You can also use the file picker multiple times to load a sequence of files in the reader. Once the files are loaded, the data acts as if the "tapes" had been spliced, and looks to the system like one long tape.
+To load a file representing a paper tape into the reader, click the **Browse...** or **Choose File...** button on the window's file picker control and select the desired file from your local file system. You can also select multiple files at one time. The content of all of those files will be concatenated in the reader, although the order in which they will appear depends on the browser and operating system. You can also use the file picker multiple times to load a sequence of files, one at a time, into the reader. Once the files are loaded, the data acts as if the tapes had been spliced, and looks to the system like one long tape.
 
 Below the file picker control is a progress bar that shows the relative amount of data left to be read from the virtual input tape. To remove unread data from the reader, click this bar. An alert will pop up asking if you want to empty the reader. Click the **OK** or **Cancel** button as appropriate.
 
@@ -49,9 +49,9 @@ Whenever the system calls for data from either reader, an orange **PAPER TAPE RE
 
 The 205 had a paper tape punch that could output data at 60 characters per second. This was "high speed" relative only to the punch on the Flexowriter, which worked at 10 cps. The **OUTPUT** knob on the Control Console determined whether output went to this punch or the Flexowriter. Output to the punch on the Flexowriter was controlled locally on the Flexowriter as an alternative to printing on paper, which is why the emulator does not model the Flexowriter punch.
 
-[205 High-Speed Paper-Tape Punch](images/PaperTapePunch.png)
+![205 High-Speed Paper-Tape Punch](images/PaperTapePunch.png)
 
-The emulator's high-speed punch works very similar to the "paper" area of the Flexowriter, except that data is output one word per line and the sign digit is output as a decimal digit rather than "+" or "-". Output from the punch can be used as input to the paper-tape reader.
+The emulator's high-speed punch works very similar to the "paper" area of the Flexowriter, except that data is output one word per line and the sign digit is output as a decimal digit rather than "+" or "-". Output from the punch can be saved and then used as input to the paper-tape reader.
 
 To save or print the contents of the punch "tape" area, do the same as for the Flexowriter -- double-click anywhere in the text of that area and a new, temporary window will pop up. The text in the tape area will be moved to that temporary window, from which you can save or print the data. The punch has a capacity of 15,000 lines (words). When output exceeds this limit, the oldest lines will be discarded.
 
@@ -59,7 +59,7 @@ To save or print the contents of the punch "tape" area, do the same as for the F
 
 The Control Console had a small numeric keypad that sat on the console desk and was attached by a cable to the console's electronics. Since the Control Console did not have the ability to set individual toggles as the Supervisory Panel did, this keyboard was used to enter instructions and data into the system when operating the system from the Control Console.
 
-The keyboard's abilities were somewhat limited, however. Digits entered on the keyboard shifted into the low end of the D register. An "F" (finish) key on the keyboard signaled the end of a word. This was sufficient to enter words into memory and key in single instructions for execution, but with a few exceptions, it was less flexible than the control available from the Supervisory Panel.
+The keyboard's abilities were somewhat limited, however. Digits entered on the keyboard shifted into the low end of the D register. An "F" (finish) key on the keyboard signaled the end of a word. This was sufficient to enter words into memory and key in single instructions for immediate execution.
 
 Input from the keyboard was accomplished the same way as from paper tape -- by execution of a PTR (00) or DAD (10) instruction, but in this case with the **INPUT** knob on the Control Console in the **KEYBOARD** position.
 
@@ -69,4 +69,4 @@ The emulator will accept keystrokes from your workstation's keyboard when the 20
 
 Note that in order for the emulator to sense your keystrokes, the Control Console window must have the focus. This window is automatically given the focus whenever input is called for from the keyboard.
 
-See the _[Handbook of Operating Procedures for the Burroughs 205](http://bitsavers.trailing-edge.com/pdf/burroughs/electrodata/205/3044-A_B205_Operating_Procedures_Jun60.pdf)_ manual for details on how to use the keyboard to enter instructions and data into the system.
+See the _[Handbook of Operating Procedures for the Burroughs 205](http://bitsavers.org/pdf/burroughs/electrodata/205/3044-A_B205_Operating_Procedures_Jun60.pdf)_ manual for details on how to use the keyboard to enter instructions and data into the system.
