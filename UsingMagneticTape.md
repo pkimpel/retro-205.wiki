@@ -1,15 +1,14 @@
 # Using the 205 DataReader Magnetic Tape Unit
 
-**UNDER CONSTRUCTION**
 
-The 205 supported two types of magnetic tape device:
+The Datatron 205 supported two types of magnetic tape device:
 
   * The Model 544 **DataReader**. This was a traditional, upright, reel-to-reel drive.
   * The Model 560 **DataFile**. This was a semi-random access device that used multiple tape strips and a moveable tape head.
 
-Both types of devices interface to the 205 processor and memory through the Model 543 Tape Control Unit. The system supported one Control Unit. The Control Unit could support a total of ten devices, which could be any combination of DataReaders and DataFiles.
+Both types of devices interfaced to the 205 processor and memory through the Model 543 Tape Control Unit. The system supported one Control Unit. The Control Unit could support a total of ten devices, which could be any combination of DataReaders and DataFiles.
 
-This page discusses the implementation and operation of the DataReader and the Tape Control Unit in the retro-205 emulator. The DataFile is discussed in a [[separate wiki page|UsingTheDataFile]]. For more background on magnetic tape for the 205, see the following two posts on Tom Sawyer's 205 and 220 blog:
+This page discusses the implementation and operation of the Tape Control Unit and DataReader in the retro-205 emulator. The DataFile is discussed in a [[separate wiki page|UsingTheDataFile]]. For more background on magnetic tape for the 205, see the following two posts on Tom Sawyer's 205 and 220 blog:
 
   * [Magnetic Tape for the retro-205 Emulator](http://datatron.blogspot.com/2015/08/magnetic-tape-for-retro-205-emulator.html) and
   * [Emulator Version 1.00 and the DataFile](http://datatron.blogspot.com/2017/04/emulator-version-100-and-datafile.html).
@@ -19,9 +18,9 @@ This page discusses the implementation and operation of the DataReader and the T
 
 ### Physical and Recording Characteristics
 
-The DataReader used a 0.75-inch wide tape with a plastic base, wound on metal reels. Each reel could hold up to 2500 feet of tape. Data was recorded in six tracks -- four data tracks encoded as BCD digits, an even-parity track, and a control track that indicated the start of a block. The tape physically supported 12 tracks, however, so data was recorded in two "lanes" along the length of the tape. The 205's tape-search instruction (MTS, 42) provided the ability to switch between lanes; read and write instructions operated on only currently-selected lane.
+The DataReader used a 0.75-inch wide tape with a plastic base, wound on metal reels. Each reel could hold up to 2500 feet of tape. Data was recorded in six tracks -- four data tracks encoded as BCD digits, an even-parity track, and a control track that indicated the start of a block. The tape physically supported 12 tracks, however, so data was recorded in two "lanes" along the length of the tape. The 205's tape-search instruction (MTS, 42) provided the ability to switch between lanes; read and write instructions operated on only the currently-selected lane.
 
-Data was recorded on the tape in fixed, 20-word blocks. A full reel of tape could store 10,000 of these blocks. Each word in a block consisted of 11 data digits (including sign) plus a spacer digit -- the same format as on the memory drum. The tape moved at 60 inches/second, recording at 100 bits/inch. In addition to data words, each block had a header that contained the address of that block, numbered 0-9999\.
+Data was recorded on the tape in fixed-length, 20-word blocks. A full reel of tape could store 10,000 of these blocks. Each word in a block consisted of 11 data digits (including sign) plus a spacer digit -- the same format as on the memory drum. The tape moved at 60 inches/second, recording at 100 bits/inch. In addition to data words, each block had a header that contained the address of that block, numbered 0-9999\.
 
 A block on tape required 2.4 inches for data, 0.08 inch for the header, and 0.3 inch for an inter-block gap, for a total of 2.78 inches. Read time was 46 ms per block, plus 6 ms start time to bring the tape up to speed at the start of an operation.
 
@@ -29,7 +28,7 @@ The Tape Control Unit supported reading or writing up to 100 blocks with a singl
 
 Based on the block numbers recorded in the block headers, the Tape Control Unit could search forward or backward for a specified block number in a specified lane. Standard read and write operations tied up the processor for their duration, but tape search proceeded independently and asynchronously of the processor.
 
-Only one read, write, or search operation could take place at a time, although multiple drives could be rewinding simultaneously. Attempting to initiate a read, write, or search while another search was in progress, or to initiate an operation against a drive that was not ready or in rewind, set the overflow toggle in the processor to indicate the requested operation could not be performed. Programs were required to test for this condition after a tape operation, the same as for any other operation that sets overflow.
+Only one read, write, or search operation could take place at a time, although multiple drives could be rewinding simultaneously. Attempting to initiate a read, write, or search while another search was in progress, or to initiate an operation against a drive that was not ready or in rewind, set the Overflow toggle in the processor to indicate the requested operation could not be performed. Programs were required to test for this condition after a tape operation, the same as for any other operation that sets overflow.
 
 ### Conditioning Tapes
 
@@ -43,9 +42,9 @@ The [205 Operating Procedures](http://bitsavers.org/pdf/burroughs/electrodata/20
 
 The speed of data transfer to and from tape was a real problem for the 205\. At 100 digits/inch and 60 inches/second, a word was transferred every two milliseconds to or from the tape drive. The high-speed loops on the memory drum (with a maximum access time of 1.68ms) were fast enough to handle this data rate, but main memory (with a maximum access time of 16.8ms) was not.
 
-To solve this problem, the magnetic tape subsystem used the high-speed loops as buffers between the tape and main memory. It also used the existing blocking mechanism to rapidly transfer data between main memory and the loop buffers. Two buffers were needed, so that one could be transferring a block of data to or from the tape, while the other one could be transferring another block from or to main memory.
+To solve this problem, the magnetic tape subsystem used two high-speed loops as buffers between the tape and main memory. It also used the memory block-transfer mechanism to rapidly move data between main memory and the loop buffers. Two buffers were used, so that one could be transferring a block of data to or from the tape, while the other could be transferring a block from or to main memory.
 
-The 4000 and 5000 loops were used for these buffers. The ping-ponging between buffers worked in such a way that data transfer always ended with the 4000 loop. Thus, if a even number of blocks were to be transferred, the transfer began with the 5000 loop; if an odd number were to be transferred, it began with the 4000 loop. Obviously, any prior contents of the loop buffers was destroyed by a tape read or write operation, although if only one block was transferred between memory and the tape unit, only the 4000 loop was overwritten.
+The 4000 and 5000 loops were used for these buffers. The buffers ping-ponged in such a way that data transfer always ended with the 4000 loop. Thus, if a even number of blocks were to be transferred, the transfer began with the 5000 loop; if an odd number were to be transferred, it began with the 4000 loop. Obviously, any prior contents of the loop buffers was destroyed by a tape read or write operation, although if only one block was transferred between memory and the tape unit, only the 4000 loop was overwritten.
 
 As a special case, tape instructions that used a main memory address of 8000 or higher read or stored data the 4000 and 5000 loops directly, and did not transfer data to or from main memory.
 
@@ -86,18 +85,16 @@ In the emulator, the Control Unit has a small window with a number of lamps, two
 
 The physical Control Unit had two additional panels on either end, plus additional buttons and switches, as can be seen from Figure 9-3 in the [205 Operating Procedures](http://bitsavers.org/pdf/burroughs/electrodata/205/3044-A_B205_Operating_Procedures_Jun60.pdf) manual. The lamps on the two additional panels reflected the status of circuits involved with physical recording on tape, parity generation and checking, and maintenance of the unit. The additional switches and buttons dealt with manipulation of the T register and manual calibration of tapes. None of these have any meaning in the context of the emulator, and thus have been omitted. Of the remaining panels:
 
-  * The two columns of lamps comprising the **BZ** register in the left-most panel indicate the currently-selected lane for the currently-selected tape unit. The lane is a decimal number displayed in BCD. For DataReader units, which have only two lanes, only the bottom lamp in the second column is relevant. DataFile units have up to 100 lanes, so both columns of lamps are used with those drives.
+  * The two columns of lamps comprising the **BZ** register in the left-most panel indicate the currently-selected lane for the currently-selected tape unit. The lane is a decimal number displayed in BCD. For DataReader units, which have only two lanes, only the bottom lamp in the second column is relevant. DataFile units have 100 lanes, so both columns of lamps are used with those drives.
   * The column of lamps comprising the **Z** register in the left-most panel indicates the currently selected tape unit. The unit number is also displayed in BCD. A value of zero indicates unit number 10.
   * The four-digit **T** register in the center panel is used for two purposes:
     * During search operations, the T register holds the BCD representation of the target block number. Once the desired block is located on the tape, the contents of the T register will be rotated one digit to the right.
     * During read and write operations, the low-order digit position holds the selected unit number. The next two digits hold the number of blocks to be read or written -- these digits will be counted down as blocks are read or written. The high-order digit will always be zero during read or write operations.
-
   * The right-most panel holds three columns of five lamps, but only four of these lamps are used by the emulator; the remaining lamps were for maintenance purposes:
-
-  * The **S** lamp indicates a search operation is in progress.
-  * The **R** lamp indicates a write (record) operation is in progress.
-  * The **B** lamp indicates backward tape motion.
-  * The **F** lamp indicates forward tape motion.
+    * The **S** lamp indicates a search operation is in progress.
+    * The **R** lamp indicates a write (record) operation is in progress.
+    * The **B** lamp indicates backward tape motion.
+    * The **F** lamp indicates forward tape motion.
 
 The **CLEAR** button clears the internal state of the Control Unit, including all of the lamps on the panels. This button should seldom be needed in the emulator.
 
@@ -137,11 +134,11 @@ Above the progress meter is the name of the tape image file currently loaded int
 
 ### Loading and Unloading Tape Image Files
 
-The **LOAD** button is used to mount a reel of tape, in the form of a tape-image file, into the DataReader. This button is active only when no tape is loaded to the drive. Clicking this button will open a tape-loader dialog box:
+The **LOAD** button is used to mount a reel of tape, in the form of a tape-image file, into the DataReader. This button is active only when no tape is loaded in the drive. Clicking this button will open a tape-loader dialog box:
 
 ![Loading Dialog for Magnetic Tape](images/MagTapeLoaderPanel.png)
 
-To load a blank tape into the drive, simply click the **OK** button. To load an existing tape-image file, first use the file picker on the window to select the file, then click the **OK** button. All tape images are treated as if their reels had been calibrated to hold 10,000 blocks (numbered 0-9999). Blank tapes are implicitly calibrated. The emulator does not support manual calibration of tapes, nor tapes containing other than 10,000 blocks.
+To load a blank tape into the drive, simply click the **OK** button. To load an existing tape-image file, first use the file picker on the window to select the file, then click the **OK** button. All tape images are treated as if their reels had been calibrated to hold 10,000 blocks. Blank tapes are implicitly calibrated. The emulator does not support manual calibration of tapes, nor tapes containing other than 10,000 blocks.
 
 When a tape is loaded into the drive, a small tape-reel icon will display on the right side of the tape drive window. This icon will rotate as tape commands move the tape in the drive. Below the icon are a set of orange annunciators that indicate the status of the tape image:
 
@@ -166,7 +163,7 @@ When loading an existing tape image file, parsing of the lines in the file proce
 1.  Each line is extracted in turn from the file. If the line is empty, it is ignored and the load proceeds to the next line of the file.
 2.  The text of the line is separated into individual strings of text at the point they are delimited by commas.
 3.  Any leading or trailing spaces in each string are discarded.
-4.  Each resulting string is converted to a numeric value by the Javascript `parseInt(...,16) function`. This function will convert any _leading_ hexadecimal characters (0-9, A-F) to internal numeric form. The number may optionally be prefixed by a hyphen ("-") to indicate it is negative. Any trailing, non-hexadecimal characters in the string are ignored.
+4.  Each resulting string is converted to a numeric value by the Javascript `parseInt(...,16)` function. This function will convert any _leading_ hexadecimal characters (0-9, A-F) in a string to internal numeric form. The number may optionally be prefixed by a hyphen ("-") to indicate it is negative. Any trailing, non-hexadecimal characters in the string are ignored.
 5.  Each converted number is reduced to 11 hexadecimal digits by discarding any higher-order digits. If the number was prefixed by a hyphen, the low-order bit of the sign (11th) digit is set to one. Negative values may be indicated either by preceding the number with a hyphen, or setting the low-order bit of the 11th (highest order) digit to one, or both.
 
 If a tape-image file contains fewer than 10,000 non-empty lines, the emulator will extend the drive's internal tape image to 10,000 blocks when it is loaded by appending blocks of zero words in each lane. If a file contains more than 10,000 lines, the extraneous blocks are ignored. A blank tape image initially consists of 10,000 blocks of zero words.
