@@ -46,15 +46,23 @@ The **SM** (Start Machine) lamp lights while the card reader is in the process o
 
 The **RLO** (Reload Lockout) lamp lights when reload lockout is in effect for the unit.
 
-The **FLO** (Format Lockout) lamp lights when reload lockout has been initiated by a 8-punch in the format-selection column of the card instead of the low-order bit in the k-digit of a CDR or CDRF instruction. Whenever **FLO** is lit, **RLO** will also be lit. The following ASCII characters in the format column can be used to initiate format lockout:
+The **FLO** (Format Lockout) lamp lights when reload lockout has been initiated by a 8-punch in the format-selection column of the card instead of the low-order bit in the k-digit of a CDR or CDRF instruction. Reload lockout inhibits the reading of the next card and retains the data from the this card in the Cardatron Input Unit's buffer drum so that it can be reread. Whenever **FLO** is lit, **RLO** will also be lit.
 
-  * `\`` = 1-8 punch (grave accent)
+Format Lockout was always signaled by a multiple punch in the format-select column of the card. The 8-punch set Format Lockout, and the second punch (1-7) specified the format band to be used for the card. Trying to simulate multiple card-column punches with ASCII characters in a text file is a little awkward, but the following characters in the format column can be used to initiate format lockout:
+
+  * ` \` ` = 1-8 punch (grave accent)
   * `:` = 2-8 punch
-  * `\#` = 3-8 punch
+  * `#` = 3-8 punch
   * `@` = 4-8 punch
-  * `'` = 5-8 punch (apostrophe)
+  * `'` = 5-8 punch (apostrophe, but prints as "@")
   * `=` = 6-8 punch
   * `"` = 7-8 punch (double quote)
+
+The following additional characters will also set Format Lockout and can be used if you need the corresponding numeric code from the column (5, 6, or 7) to be stored in memory for that column:
+
+  * `|` = 5-8 punch (vertical bar)
+  * `}` = 6-8 punch
+  * `~` = 7-8 punch (tilde)
 
 The **FS**_n_ lamps indicate the binary code for the currently-selected format band.
 

@@ -31,7 +31,7 @@ The retro-205 emulator pushes the limits in several areas of current web-browser
 
 The emulator has been tested and works in Mozilla Firefox (version 21 and above) and Google Chrome (version 35 and above) for Windows, Linux, and Apple OS X. Somewhat earlier versions of these browsers may also work. The emulator has also been tested and works in Apple Safari 9.0.2 for OS X, and may work in some versions of Safari 8. The emulator does not presently work in Microsoft Internet Explorer (at least through IE11) and Edge (in Windows 10).
 
-Note that the windows the emulator opens are considered by most browsers to be "pop-ups." Most browsers are also configured by default to inhibit pop-up windows from opening, but allow you to override this for specific web sites. Thus, you will need to disable pop-up blocking for the site from which you run the emulator.
+Note that the windows the emulator opens are considered by most browsers to be "pop-ups." Most browsers are configured by default to inhibit pop-up windows from opening, but allow you to override this for specific web sites. Thus, you will need to disable pop-up blocking for the site from which you run the emulator.
 
 You will need a reasonably powerful workstation for the browser. Emulation of the 205 instructions requires almost nothing, but update of the panels and I/O device windows can be very graphics-intensive, and requires a fair amount of horsepower. Any standard PC manufactured since 2010 should be adequate. It also helps to have a good-sized display, as the two control panel windows are rather large.
 
@@ -50,7 +50,7 @@ If you choose not to use our hosting site, or some other site that is already se
 
 # Starting the Emulator
 
-This section describes how to run the emulator and prepare it to run programs.
+This section describes how to run the emulator and prepare it to run 205 programs.
 
 To run the emulator from our hosting site:
 
@@ -60,20 +60,20 @@ To run the emulator from our hosting site:
 
 To run the emulator from another web server:
 
-  * Open the `webUI/D205Home.html` page under the URL for the virtual directory you have set up.
+  * Open the `webUI/D205.html` page under the URL for the virtual directory you have set up.
   * On the resulting page, click the blue **Start the Emulator** button.
 
 The emulator home page should look similar to this:
 
 ![retro-205 Emulator Home Page](images/D205-Home.png)
 
-When you start the emulator, it will open additional windows for the Supervisory Panel and Control Console, plus a window for each of the peripheral devices in the system configuration. Some overlap of windows is inevitable, and depending on the size of your display screen, some windows may be hidden altogether. All of the windows are resizable, and may be moved around your screen in any way you wish.
+When you start the emulator, it will open additional windows for the Supervisory Panel and Control Console, plus a window for each of the peripheral devices in the system configuration. Some overlap of windows is inevitable, and depending on the size of your display screen, some windows may be hidden by others. All of the windows are resizable, and may be moved around your screen in any way you wish.
 
-You may _minimize_ any of the windows, _but do not close them_ -- there is no way to reopen the windows later without shutting down and restarting the emulator. The emulator will display an alert if you attempt to close one if its windows.
+You may _minimize_ any of the windows, but **_do not close them_** -- there is no way to reopen the windows later without shutting down and restarting the emulator. The emulator _may_ display an alert if you attempt to close one if its windows, but this is browser-dependent. Most modern browsers will display a close alert only if you have previously interacted with the window in some way, e.g., clicked on one of its elements.
 
-While the emulator is running, it is not a good idea to minimize the emulator home page or make another tab in the window for the home page active. Current versions of at least Firefox and Chrome slow down the execution of scripts running from minimized windows or inactive tabs, which in turn will cause the emulator to run _very_ slowly.
+In addition, while the emulator is running, it is not a good idea to minimize the emulator home page or make another tab active in the window that contains the home page. Current versions of at least Firefox and Chrome slow down the execution of scripts running from minimized windows or inactive tabs, which in turn will cause the emulator to run _very_ slowly.  It is best to open the home page in its own window.
 
-The the first time you run the emulator, it will initialize with the following default configuration. This configuration has been designed to work with the software projects initially developed with the emulator.
+The first time you run the emulator, it will initialize with the following default configuration. This configuration has been designed to work with the software projects initially developed with the emulator.
 
   * Flexowriter typewriter
   * Paper-tape reader
@@ -171,8 +171,11 @@ The general steps to set up the emulator files are:
   1. Create a new virtual directory for the web server, e.g., `/retro-205/`, to hold the emulator files.
   1. Download the emulator release as described above.
   1. Place the files in the directory on your server's file system to which the virtual directory is mapped. You will need the files from at least the **`emulator/`** and **`webUI/`** directories. Those directories must reside at the root of the virtual directory.
-  1. To support the [off-line "Application Cache"](#off-line-operation) capability, you may need to create a mapping in the web server configuration between the "`.appcache`" file extension and the "`text/cache-manifest`" MIME type.
   1. If you choose to use the **`webSite/`** files, that directory and the `index.html` file must also be at the root of the virtual directory.
+  1. To support the web fonts used by the emulator and hosting site, you may need to create a MIME-type mapping in the web server configuration for at least one of the following file extensions:
+    * `.woff` to `application/font-woff`
+    * `.ttf` to `application/font-sfnt`
+  1. To support the [off-line "Application Cache"](#off-line-operation) capability, you may need to create a mapping in the web server configuration between the "`.appcache`" file extension and the "`text/cache-manifest`" MIME type.
 
 
 ## Off-Line Operation
