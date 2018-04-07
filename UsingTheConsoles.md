@@ -14,18 +14,21 @@ The Supervisory Panel is the main control panel for the system. In the retro-205
 
 The upper portion of this panel shows the registers and major control toggles (flip-flops) for the system. The lower portion has switches and buttons to control the system, along with some additional lamps showing the system's status.
 
-Most of the lower-left portion of the panel, labeled **TEST SYSTEM**, is inactive. Only the **SINGLE PULSE** button has a function. When this button is clicked, the emulator will open a temporary window and format the current state of the Processor and drum memory to it. This dump can be generated as frequently as you wish, even while the system is running programs. You can print the text of the dump, or copy or save it to another location. When you are finished with the temporary window, simply close it.
-
-You can play with rest of the buttons and switches in the test section, but they don't do anything. These controls manipulated the low-level electronics of the system for testing and maintenance, but the emulator does not operate at that low a level. The **AUDIBLE ALARM** switch is also non-functional at present.
-
 One set of controls that functions somewhat differently from a real 205 are the power **ON** and **OFF** buttons below the **DC** caption and above and below the green lamp to the right of the **TEST SYSTEM** controls.
 
-  * The **ON** button is presently non-functional and is effectively replaced by the **Start the Emulator** button on the home page.
-  * _Double-clicking_ the **OFF** button will shut down the emulator, close all of the panel and I/O device windows, and re-enable the **Start the Emulator** button on the home page. It is always active, even when the emulated processor is running in continuous mode. Make sure you have saved any output from the I/O devices that you want to keep before powering down the emulator.
+  * The black **ON** button is presently non-functional and is effectively replaced by the **Start the Emulator** button on the home page.
+  * _Double-clicking_ the red **OFF** button will shut down the emulator, close all of the panel and I/O device windows, and re-enable the **Start the Emulator** button on the home page. It is always active, even when the emulated processor is running in continuous mode. Make sure you have saved any output from the I/O devices that you want to keep before powering down the emulator.
+  * The green lamp between the two buttons is lit whenever the system is "powered up." Since the system automatically powers up when the emulator is started, and the **OFF** button not only "powers off" the system but closes the Supervisory Panel window, you will always see this lamp lit.
 
 The panel on a real 205 had arrays of small push-buttons mirroring the neon lamps. These buttons were used to set or reset individual bits in the registers. To save space on the display, the emulator eliminates these arrays of buttons. Instead, you set bits in the registers by clicking the lamps themselves. Each click on a lamp toggles the state of the corresponding bit in the system.
 
-The displays for the A, B, C, D, and R registers on this panel accurately reflect the internal system state. Most of the toggles in the **CONTROL** register display, however, are not used by the emulator in its internal execution of instructions, as most of those toggles represent machine state at a level below which the emulator operates. The emulator makes an attempt to set those toggles somewhat realistically for the purpose of creating an interesting display, but the lamp activity in that register is mostly just for show.
+The displays for the **A**, **B**, **C**, **D**, and **R** registers on this panel accurately reflect the internal system state. Most of the toggles in the **CONTROL** register display, however, are not used by the emulator in its internal execution of instructions, as most of those toggles represent machine state at a level below which the emulator operates. The emulator makes an attempt to set those toggles somewhat realistically for the purpose of creating an interesting display, but the lamp activity in that register is mostly just for show.
+
+Most of the lower-left portion of the panel, labeled **TEST SYSTEM**, is inactive. Only the **SINGLE PULSE** button has a function. When this button is clicked, the emulator will open a temporary window and format the current state of the Processor and drum memory to it. This dump can be generated as frequently as you wish, even while the system is running programs. You can print the text of the dump, or copy or save it to another location. When you are finished with the temporary window, simply close it. A dump looks like this:
+
+![205 "SINGLE PULSE" Button Memory Dump](images/Single-Pulse-Memory-Dump.png)
+
+You can play with rest of the buttons and switches in the **TEST SYSTEM** section, but they don't do anything. These controls manipulated the low-level electronics of the system for testing and maintenance, but the emulator does not operate at that low a level. The **AUDIBLE ALARM** switch is also non-functional at present.
 
 The remainder of the switches, buttons and lights work as they would have on a real 205\. There is a good description of this panel and its use in the _[Handbook of Operating Procedures for the Burroughs 205](http://bitsavers.org/pdf/burroughs/electrodata/205/3044-A_B205_Operating_Procedures_Jun60.pdf)_ at bitsavers.org. The following is a summary of these controls and indicators.
 

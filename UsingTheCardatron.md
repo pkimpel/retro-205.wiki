@@ -74,8 +74,6 @@ The **FORMAT COL** pull-down list specifies the card column from which the forma
 
 The **CLEAR** button clears the Input Unit and resets it to a default status. It does not, however, empty the input hopper.
 
-The **SET ZS** button is used to configure zero-suppression columns on the output. See the [Output Unit Leading-Zero Suppression](#output-unit-leading-zero-suppression) section below for information on zero suppression for the IBM card machines and how to configure it in the retro-205 emulator.
-
 The **file-picker control** (with a button typically labeled **Browse...** or **Choose Files**) is used to select one or more text files from your local file system that will be loaded into the "input hopper" of the reader. You can select multiple files, one at a time, and stack them in the input hopper. In most browsers, you can also select multiple files at once, but the order in which the files will appear in the input hopper may be indeterminate. The control will display the name of the last single file loaded.
 
 The **INPUT HOPPER** progress bar below the file-picker control shows the relative amount of data left in the input hopper of the reader. The bar advances to its far right position each time a file is loaded into the reader. As cards are read, the bar diminishes to its left in proportion to the amount of data that has been read.
@@ -100,6 +98,8 @@ The **OUT OF PAPER** button lights and the printer goes not-ready when it is "ou
 The **FORM FEED** button performs two functions. The first is that clicking the button while the printer is in a not-ready status will simulate a form feed. The second is that clicking the button three times in succession while the printer is in a not-ready status will display a dialog box asking if you want to clear the output area. Make sure you have copied or saved any data from the output area you wish to keep before responding in the affirmative. This is one way to clear the output area and reset the end-of-paper condition discussed above.
 
 The **CLEAR** button clears the Output Unit and resets it to a default status. It does not, however, clear the output area.
+
+The **SET ZS** button is used to configure zero-suppression columns on the output. See the [Output Unit Leading-Zero Suppression](#output-unit-leading-zero-suppression) section below for information on zero suppression for the IBM card machines and how to configure it in the retro-205 emulator.
 
 The **SM** (Start Machine) lamp lights while the printer is in the process of transferring the numeric and zone column data from the buffer drum and printing a line. The lamp goes out after the line is printed and the unit is ready for the processor to send another line of data.
 
@@ -170,7 +170,7 @@ The list of columns is recorded in the system configuration data and preserved a
 
 ## Loading Object Decks
 
-One of the more common uses of a card reader on the 205 was loading program object decks into memory so the program could be executed. This section describes how to do that using the retro-205 emulator.
+One of the more common uses of a card reader on the 205 was loading program object decks into memory so a program could be executed. This section describes how to do that using the retro-205 emulator.
 
 Standard practice was to create object decks so that they could be loaded using the hard-wired format band number 6, since this did not require any of the five programmable format bands to be loaded first. Therefore, there needs to be a "6" in some column of each card, and the typical choice is column 1.
 

@@ -62,7 +62,7 @@ The Cardatron supports card readers for input, plus card punches and tabulators 
 
 The System Configuration window uses the same convention. For each slot, you can choose a card reader, card punch, or line printer, or you can leave the slot unused. To the right of the unit selection lists are two sets of checkboxes, which apply only to output units:
 
-  * If **ALGOL GLYPHS** is ticked, the `&#%¤` characters will print as `+=()` respectively. If this box is unticked, those characters will print as is. This option can be changed on the device window.
+  * If **ALGOL GLYPHS** is ticked, the `&#%Â¤` characters will print as `+=()` respectively. If this box is unticked, those characters will print as is. This option can be changed on the device window.
   * If **GREENBAR** is ticked, output to a line printer device will be grouped in lines of three, with the background color for each group alternating between green and white, simulating the appearance of the pin-feed paper stock typically used with such devices. This option can also be changed on the device window, but is ignored by card punch devices.
 
 Card reader device windows have pull-down lists to specify how their format band is to be selected and the card column from which the band number is to be sensed. These cannot be set on the configuration window, but their setting is recorded in the configuration data and persisted across emulator sessions.
