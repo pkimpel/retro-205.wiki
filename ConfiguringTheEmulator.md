@@ -1,16 +1,16 @@
 # Configuring the retro-205 Emulator #
 
 
-This page describes how to configure peripheral devices for the emulator.
+This page describes how to configure the system and peripheral devices for the emulator.
 
 
 ## The Configuration Window
 
-The emulator home page has a second button below the picture of the 205 at Detroit Arsenal, labeled **Configure System**.
+The emulator home page has a button below the picture of the 205 at Detroit Arsenal labeled **Configure System**.
 
 ![retro-205 Emulator Home page](images/D205-Home.png)
 
-Clicking that second button opens a sub-window, which shows the current system configuration and allows you to change it. The button is enabled -- and the configuration can be accessed -- only when the emulator is in a powered-down state. This is the state immediately after loading the home page into your browser or after clicking the **OFF** button on the Supervisory Panel.
+Clicking that button opens a sub-window that shows the current system configuration and allows you to change it. The button is enabled -- and the configuration can be accessed -- only when the emulator is in a powered-down state. This is the state immediately after loading the home page into your browser or after clicking the **OFF** button on the Supervisory Panel.
 
 The configuration sub-window looks similar to this:
 
@@ -86,4 +86,4 @@ Each unit also has checkboxes on the configuration window to specify the initial
 
 As with the unit designate setting, changes to these switches on the unit windows are recorded in the configuration data and persisted across emulator sessions.
 
-Note that the contents of tape reels are _not_ persisted across browser sessions. All units are implicitly unloaded after the emulator initializes. When you shut down the emulator by pressing the **OFF** button on the Supervisory Panel, the contents of all mounted reels of tape are lost. To save data that has been written to tape, you must manually unload the tape and save its contents.
+Note that the contents of tape reels are _not_ persisted across browser sessions. All units are implicitly unloaded after the emulator initializes. When you shut down the emulator by pressing the **OFF** button on the Supervisory Panel, the contents of all mounted reels of tape are lost. To save data that has been written to tape, you must manually unload the tape and save its contents before powering off the system.

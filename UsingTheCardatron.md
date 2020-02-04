@@ -46,7 +46,7 @@ The **SM** (Start Machine) lamp lights while the card reader is in the process o
 
 The **RLO** (Reload Lockout) lamp lights when reload lockout is in effect for the unit.
 
-The **FLO** (Format Lockout) lamp lights when reload lockout has been initiated by a 8-punch in the format-selection column of the card instead of the low-order bit in the k-digit of a CDR or CDRF instruction. Reload lockout inhibits the reading of the next card and retains the data from the this card in the Cardatron Input Unit's buffer drum so that it can be reread. Whenever **FLO** is lit, **RLO** will also be lit.
+The **FLO** (Format Lockout) lamp lights when reload lockout has been initiated by a 8-punch in the format-selection column of the card instead of the low-order bit in the k-digit of a CDR or CDRF instruction. Reload lockout inhibits the reading of the next card and retains the data from this card in the Cardatron Input Unit's buffer drum so that it can be reread. Whenever **FLO** is lit, **RLO** will also be lit.
 
 Format Lockout was always signaled by a multiple punch in the format-select column of the card. The 8-punch set Format Lockout, and the second punch (1-7) specified the format band to be used for the card. Trying to simulate multiple card-column punches with ASCII characters in a text file is a little awkward, but the following characters in the format column can be used to initiate format lockout:
 
@@ -76,7 +76,7 @@ The **CLEAR** button clears the Input Unit and resets it to a default status. It
 
 The **file-picker control** (with a button typically labeled **Browse...** or **Choose Files**) is used to select one or more text files from your local file system that will be loaded into the "input hopper" of the reader. You can select multiple files, one at a time, and stack them in the input hopper. In most browsers, you can also select multiple files at once, but the order in which the files will appear in the input hopper may be indeterminate. The control will display the name of the last single file loaded.
 
-The **INPUT HOPPER** progress bar below the file-picker control shows the relative amount of data left in the input hopper of the reader. The bar advances to its far right position each time a file is loaded into the reader. As cards are read, the bar diminishes to its left in proportion to the amount of data that has been read.
+The **INPUT HOPPER** progress bar below the file-picker control shows the relative amount of data left in the input hopper of the reader. The bar advances to its far right position each time a file is loaded into the reader. As cards are read, the bar diminishes to its left in proportion to the amount of data that remains to be read.
 
 When the reader is in a not-ready condition (the **STOP** lamp is lit), clicking anywhere in the progress bar will display a dialog box asking if you want to empty the input hopper. If you reply in the affirmative, the entire hopper will be cleared, regardless of the number of decks (text files) remaining in it.
 
@@ -181,7 +181,7 @@ A well-designed object deck was also self-locating in memory. The first word rea
 To load an object deck, perform the following steps in the order listed:
 
   1. First, make sure the reader is not ready and that its "input hopper" is empty.
-  2. Set the **FORMAT COL** control on the reader to the column from which format 6 will be sensed -- typically column 1\. Alternatively, you can set the **FORMAT SELECT** control to 6, but this is not normally the best method to use.
+  2. Set the **FORMAT COL** control on the reader to the column from which format 6 will be sensed -- typically column 1\. Alternatively, you can set the **FORMAT SELECT** control to 6, but this should be used only if the card images do not all have a column with a 6 already present.
   3. Use the file picker control on the reader to select the text file containing the object deck from your local system.
   4. Click the **START** button on the reader. The reader should feed the first card image and the **FS**_n_ lamps should indicate format number 6.
 

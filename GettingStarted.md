@@ -10,7 +10,7 @@ The emulator runs in a standard graphical web browser. It is written entirely in
 
 To set up and use the web-based emulator, you will need to do the following things, which are discussed in more detail in the sections below:
 
-  * Use a suitable web browser -- at present, that means Mozilla Firefox, Google Chrome, or Apple Safari. See following section on [The Web Browser](#the-web-browser).
+  * Use a suitable web browser -- at present, that means Mozilla Firefox, Google Chrome, or Apple Safari. See the following section on [The Web Browser](#the-web-browser).
   * Optionally, download and set up the emulator files on a web server. Instead of using your own web server, you can run the emulator from our hosting site. See the following sections on [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files).
   * In your web browser, access the **`webUI/D205.html`** home page from the web server to run the emulator. See the following section on [Starting the Emulator](#starting-the-emulator).
 
@@ -42,8 +42,6 @@ The easiest way to use the emulator is to load it from the web site we have set 
 > http://www.phkimpel.us/ElectroData-205/
 
 The web server is needed only to load the emulator into your local workstation. Once the emulator is loaded and running, it requires no further access to the server.
-
-The emulator can also run off-line after it is initially loaded, without continued access to the web server from which it is hosted. Off-line operation is automatic when the browser supports the HTML5 "Application Cache" standard and it is operating without a network connection or cannot otherwise contact the web server. See the appendix [Off-Line Operation](#off-line-operation) for details on how this works.
 
 If you choose not to use our hosting site, or some other site that is already set up to serve the emulator files, you will need to configure a web server and load the emulator files to it. See the appendix [Setting Up a Web Server](#setting-up-a-web-server) for the necessary information.
 
@@ -175,35 +173,3 @@ The general steps to set up the emulator files are:
   1. To support the web fonts used by the emulator and hosting site, you may need to create a MIME-type mapping in the web server configuration for at least one of the following file extensions:
     * `.woff` to `application/font-woff`
     * `.ttf` to `application/font-sfnt`
-  1. To support the [off-line "Application Cache"](#off-line-operation) capability, you may need to create a mapping in the web server configuration between the "`.appcache`" file extension and the "`text/cache-manifest`" MIME type.
-
-
-## Off-Line Operation
-
-Since release 0.03 it has been possible to run the emulator without access to a web server at all. The emulator is configured to load into the browser's "Application Cache." This an HTML5 feature, and is not so much a cache as a way to install all of the HTML, Javascript, images, and other resources for a web-based application into the browser and store them in your workstation's local file system. The first time you open the emulator home page from a web server, that initial load will automatically install the emulator into the Application Cache. Thereafter, you run the emulator in your browser using the same URL you used initially, but the browser will load the emulator from its local Application Cache instead of the network. You do not need an active network connection at all.
-
-All installation and maintenance of the emulator in the Application Cache is completely automatic and happens in the background. The emulator files comprise about 4MB (most of that is font files), so the initial download may take a short while, depending on the speed of your network connection. After that, the emulator should load very quickly.
-
-Each time you open the emulator home page in your browser, the browser will test whether it is able to contact the web server from which the emulator was originally loaded, and if so, will check whether a newer version of the application is available. If a newer version is available, the browser will download and install it into the Application Cache, but the browser will continue to use the former version of the application until the next time you reload it, at which point the newer version will take effect.
-
-When you load the emulator into your browser, the home page will display messages above the image of the 205 site, indicating progress while the browser is checking for a newer version and downloading any updates. The last in the sequence of progress messages will remain on the page for several seconds, and then will be erased. You do not need to wait for these progress messages to go away before starting the emulator -- it can be initiated while the checking and downloading process is taking place.
-
-You will see some combination of the following messages on the home page while it is checking and updating the Application Cache:
-
-|Message|Description|
-|:--------------------------------|:---------------------------------------------------------------------------------------|
-| Checking for emulator update... | The browser has initiated the process of checking for a newer version of the emulator. |
-| Emulator version is current. | The browser determined that no newer version is available. |
-| Initiating download for emulator update... | The browser has determined that a later version of the emulator is available on the server and has initiated downloading the new files. |
-| x of y resources downloaded thus far... | This message may appear occasionally during download of new files to indicate the progress of the download. |
-| Emulator update completed. Reload this page to activate the new version. | Download of a new version completed successfully, but the browser is still using the former version of the emulator. The new version can be made available by powering-off the emulator and reloading the emulator's home page. |
-| Emulator is now installed for off-line use. | This message will appear the first time the emulator is downloaded and installed into the browser's Application Cache. |
-| Unable to check for emulator update. | The browser is unable to contact the web server or access the emulator's manifest file. The emulator will run in the off-line mode. |
-| Emulator off-line installation has been disabled. | The manifest file for the Application Cache has been removed from the server. This causes the emulator to be removed from the local Application Cache. Off-line operation of the emulator is no longer possible. |
-| Browser reported error during emulator version check. | The browser detected an error in attempting to access the Application Cache manifest file. This is usually caused by lack of a network connection or inability to connect to the web server. |
-
-Note that in order to properly serve the manifest file that enables Application Cache functionality for the emulator, your web server may need to be configured to apply the MIME type `text/cache-manifest` to files with a `.appcache` extension on their file name.
-
-Also note that installation of a web application in the Application Cache is specific both to the browser and to the web server host name from which the application was loaded. If you use different browsers, each will have its copy of the application. If you load from different web servers, or using different host names for the same web server, each will result in a separate copy of the application in the Application Cache.
-
-Finally, note that in late 2016 both Mozilla and Google declared the draft Application Cache web standard to be deprecated. There are as yet no specific plans to deimplement this feature in their browsers, but it is possible that may occur at some point in the future. The emulator will continue to support this feature as long as the browsers do. If your browser deimplements it, the emulator should still work, but will require an active connection to the web server each time you load it.
