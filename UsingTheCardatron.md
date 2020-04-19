@@ -8,7 +8,7 @@ The Input and Output Units contained small drums that were used for two purposes
   * The drum buffered the data for one card or line image. This allowed the card machine to operate somewhat asynchronously from the rest of the system. The processor could continue running while the card machine processed the card image.
   * The drum held the data for five "format bands." These were digit strings that controlled how data was translated and edited between the card machine and the 205 memory. On input, a punch in a designated column of the card indicated which format band should be applied. On output, the format band was selected by a digit in the instruction word.
 
-See the [Burroughs 205 Cardatron System Handbook](https://www.dropbox.com/s/mmrpeko4ne2nzpj/3025_Cardatron_system.pdf?dl=0) for a description of the various units, the drums, the format bands, and how the Cardatron translated and edited data. For an introduction to the Cardatron and a description of how it worked, see this [post on Tom Sawyer's 205 and 220 blog](http://datatron.blogspot.com/2015/03/the-mighty-cardatron.html).
+See the [Burroughs 205 Cardatron System Handbook](https://www.dropbox.com/s/mmrpeko4ne2nzpj/3025_Cardatron_system.pdf?dl=0) for a description of the various units, the drums, the format bands, and how the Cardatron translated and edited data. For an introduction to the Cardatron and a description of how it worked, see this [post on Tom Sawyer's 205 and 220 blog](http://datatron.blogspot.com/2015/03/the-mighty-cardatron.html). See the [Burroughs 220 Pocket Card](http://www.bitsavers.org/pdf/burroughs/electrodata/220/B220_PocketCard.pdf) for the Cardatron character encoding, which was the same for the 205 and 220.
 
 
 ## Cardatron Control Unit

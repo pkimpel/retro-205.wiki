@@ -16,20 +16,20 @@ The configuration sub-window looks similar to this:
 
 ![retro-205 Emulator Configuration Window](images/D205-Config.png)
 
-This window has three areas for selection of Console Units, Cardatron Units, and Magnetic Tape Units. You can change the configuration by altering the controls in this window and clicking the **SAVE** button. If you only want to view the configuration, or to discard any changes you have made, click **CANCEL**. Both buttons close the window.
+The emulator supports multiple configurations, only one of which can be in effect at any one time. The pull-down list near the top of the window shows the current configuration. You can select a different entry from this list to switch to a different configuration. In most cases, you can change the current configuration by modifying the settings in the Console Units, Cardatron Units, and Magnetic Tape Units sections of the window.
 
+The buttons on the window perform the following functions:
 
-## Persisting the Configuration
+  * **CANCEL** -- Close the configuration window without saving any changes.
+  * **SAVE** -- Save any changes you have made to the currently-selected configuration and make that configuration the one the emulator will use. This button also closes the window.
+  * **DELETE** -- Delete the currently-selected configuration and make the "Default" configuration the current configuration. The windows remains open after the selected configuration is deleted.
+  * **CLONE** -- Create a new configuration that is a copy of the current configuration. The system will prompt you to enter a name for the new configuration, which must not be the same as any other existing configuration. Configuration names are case-sensitive. After cloning a configuration, the new configuration becomes the current one, and you may modify it as desired.
 
-The configuration data for the emulator is saved using an HTML5 feature known as Local Storage, implemented in Javascript by the `window.localStorage` object. Local Storage is supported by reasonably recent versions of all the major browsers. It allows a web page to store information that will persist across browser sessions and workstation restarts. For example, Firefox stores this data in a SQLite data base on your local disk drive.
+When you first run the emulator in your browser, the emulator will recognize that no configuration data is present and will automatically create two initial configurations for you:
 
-Data in Local Storage is subject to the browser's [same-origin policy](https://en.wikipedia.org/wiki/Same-origin_policy), meaning that separate copies of the data are maintained for each combination in a URL of scheme (http/https), host name, and port number. Thus, if you are accessing the emulator on two different web sites, you will have a different copy of the configuration data for each one.
+Configuration "Default":
 
-The host name is taken literally. For example, you can access the emulator on the hosting site either at http://www.phkimpel.us/ElectroData-205/ or at http://phkimpel.us/ElectroData-205/. Both URLs will access the same physical files on the server, but those are different origins as far as the browser is concerned. In addition, Local Storage data is maintained differently by different browsers, so if you use the emulator with, say, Firefox and Google Chrome, each browser will have a separate copy of Local Storage data.
-
-When you first run the emulator in your browser, the emulator will recognize that no configuration data is present, and will automatically create a default configuration for you.
-
-  * Flexowriter typewriter
+  * Flexowriter typewriter using Cardatron character encoding
   * Paper-tape reader
   * Paper-tape punch
   * Cardatron control unit with:
@@ -42,7 +42,32 @@ When you first run the emulator in your browser, the emulator will recognize tha
     * DataReader D, designated as unit 3
     * DataReader E, designated as unit 4
 
-Prior to version 0.06, the emulator had used Local Storage to persist switch settings for the Supervisory Panel, Control Console, and Flexowriter/Typewriter Control Unit. Those switch settings are now maintained in the new configuration data. When upgrading from an older version of the emulator, the newer version will look for the older switch settings and apply those to the new configuration. The older switch settings will then be deleted. If you subsequently fall back to an older version of the emulator, the older switch settings will no longer be there and will revert to default values. The new configuration data will not be affected by such a fall-back however.
+Configuration "Basic203":
+
+  * Flexowriter typewriter using 203/204 character encoding
+  * Paper-tape reader
+  * Paper-tape punch
+  * No Cardatron units
+  * No magnetic tape units
+
+Neither of these configurations can be subsequently deleted. The settings of the "Default" configuration can be modified, but the "Basic203" configuration is fixed and cannot be modified. New configurations can be cloned from either of these under different names, however.
+
+The emulator will remember which configuration is the current one across emulator restarts, and by default will automatically start with the current configuration. You can override this default behavior and initialize the emulator with a specific configuration by naming it in the query string of the URL that loads the emulator, e.g.,
+
+    http://www.phkimpel.us/ElectroData-205/webUI/D205.html?config=Basic203
+
+The query string is the portion that starts with the "?". The `config` key is case-insensitive, but the name of the configuration is case-sensitive and must be specified exactly as it is defined in the configuration.
+
+
+## Persisting the Configuration
+
+The configuration data for the emulator is saved using an HTML5 feature known as Local Storage, implemented in Javascript by the `window.localStorage` object. Local Storage is supported by reasonably recent versions of all the major browsers. It allows a web page to store information that will persist across browser sessions and workstation restarts. For example, Firefox stores this data in a SQLite data base on your local disk drive.
+
+Data in Local Storage is subject to the browser's [same-origin policy](https://en.wikipedia.org/wiki/Same-origin_policy), meaning that separate copies of the data are maintained for each combination in a URL of scheme (http/https), host name, and port number. Thus, if you are accessing the emulator on two different web sites, you will have a different copy of the configuration data for each one.
+
+The host name is taken literally. For example, you can access the emulator on the hosting site either at http://www.phkimpel.us/ElectroData-205/ or at http://phkimpel.us/ElectroData-205/. Both URLs will access the same physical files on the server, but those are different origins as far as the browser is concerned. In addition, Local Storage data is maintained differently by different browsers, so if you use the emulator with, say, Firefox and Google Chrome, each browser will have a separate copy of Local Storage data, and therefore different sets of configurations.
+
+Prior to version 1.03, the emulator supported only a single configuration. When upgrading from a version of the emulator prior to 1.03, the newer version will apply the settings from the older configuration to the new "Default" configuration and make that the current configuration, overwriting the older configuration. If you subsequently fall back to an older version of the emulator, it will not understand the newer format of the configuration data.
 
 The following sections discuss the areas of the System Configuration window and how you use them to specify the set of peripherals to be included in your 205 system.
 
@@ -51,9 +76,11 @@ The following sections discuss the areas of the System Configuration window and 
 
 The Control Console is the easiest section to configure. There are three checkboxes to specify whether you want the Flexowriter, paper-tape reader, and paper-tape punch. Any combination of these may be included or excluded from the configuration. The decimal-only keyboard is always present in the configuration, and thus is not represented in the configuration window.
 
+The Flexowriter has an additional option to select the character encoding it will use. If the **Use 203/204 Flexowriter Encoding** check box is not ticked, the unit will use Cardatron encoding. If the check box is ticked it will use the older Datatron 203/204 encoding. This setting can be changed temporarily on the Flexowriter/TCU window while the emulator is running. See the [Datatron Preliminary Programming Manual](http://www.bitsavers.org/pdf/burroughs/electrodata/205/3040_Datatron_Prelim_Pgmg_1954.pdf), section 3 page 21, for the 203/204 encoding. Note that this page has an error -- the upper-case glyph for code 33 is the double-quote ("), not the apostrophe (').
+
 The 205 had two physical paper-tape readers, the slow-speed mechanical reader that was part of the Flexowriter, and a high-speed optical reader. Both are implemented as one unit in the emulator, with the **INPUT** knob on the Control Console selecting the speed at which the device will operate. Similarly, the 205 had two paper-tape punches, one part of the Flexowriter (punch output was a byproduct of printing), and a separate high-speed unit. The emulator supports only the high-speed punch.
 
-Note that if you exclude one of the Console units from the configuration and then attempt to address that unit with a console I/O instruction, the processor will hang on the I/O, waiting for the device to respond. Generally, the only way out of this situation is to clear the system and start over. This is apparently the way a real 205 behaved.
+Note that if you exclude one of the Console units from the configuration and then attempt to address that unit with a console I/O instruction, the processor will hang on the I/O, waiting for the device to respond. Generally, the only way out of this situation is to clear the system and start over. This is apparently also the way a real 205 behaved.
 
 
 ## Cardatron Units

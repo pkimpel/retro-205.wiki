@@ -5,11 +5,15 @@
 
 The Flexowriter was a heavy-duty electric typewriter used by many early computer systems. It also had a built-in paper-tape reader and punch. The emulator models the typewriter and reader, but not the punch -- although see the discussion of the high-speed punch below.
 
-There were two models of the Flexowriter, one used with the Datatron 204 and earlier systems that did not have a Cardatron, and one that was modified for use with the 205 so that it could operate with the same character codes as the Cardatron. The emulator models the Cardatron version.
-
 ![205 Flexowriter and TCU](images/Flexowriter.png)
 
-Associated with the Flexowriter was a box of relay logic known as the Typewriter Control Unit (TCU) that could perform limited formatting of data printed by the 205\. It could insert tabs or spaces between words as they were printed, insert a carriage return after a specified number of words on a line, double-space between groups of a specified number of lines, and optionally halt the computer after a specified number of groups were printed (e.g., to change the paper in the printer).
+There were two models of the Flexowriter, one used with the Datatron 203/204 and earlier systems that did not have a Cardatron, and one that was modified for use with the 205 and Cardatron. The difference between models was the character encoding used.
+
+The emulator supports both models. The character encoding defaults to that for the Cardatron, but 204 encoding can be enabled on the [[Emulator Configuration Window|ConfiguringTheEmulator]] page. The coding can also be toggled temporarily between Cardatron and 204 modes by clicking the black button below the Friden Flexowriter logo. Changes made using the button are not saved in the system configuration and will revert to the setting in the emulator configuration the next time the emulator is started. The button label always shows the mode that is currently active.
+
+See the [Burroughs 220 Pocket Card](http://www.bitsavers.org/pdf/burroughs/electrodata/220/B220_PocketCard.pdf) for the Cardatron encoding, which was the same for the 205 and 220. See the _[Datatron Programming and Coding Manual](http://www.bitsavers.org/pdf/burroughs/electrodata/205/3040_Datatron_Prelim_Pgmg_1954.pdf)_ manual for the 204 encoding. Note that for 204 mode, character code 33 printed the apostrophe (\') in lower case but the double quote (\") in upper case.
+
+Associated with the Flexowriter was a box of relay logic known as the Typewriter Control Unit (TCU). This unit could perform limited formatting of data printed by the 205\. It could insert tabs or spaces between words as they were printed, insert a carriage return after a specified number of words on a line, double-space between groups of a specified number of lines, and optionally halt the computer after a specified number of groups were printed (e.g., to change the paper in the printer).
 
 The emulator fully supports the TCU. It cannot be powered off, but it can be effectively disabled (and thus permit all formatting to be under program control) by setting the **GROUPING | COUNTERS** switch to the **OFF-OFF** (middle) position. See the _[Handbook of Operating Procedures for the Burroughs 205](http://bitsavers.org/pdf/burroughs/electrodata/205/3044-A_B205_Operating_Procedures_Jun60.pdf)_ manual for details.
 
