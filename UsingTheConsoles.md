@@ -28,7 +28,7 @@ Most of the lower-left portion of the panel, labeled **TEST SYSTEM**, is inactiv
 
 ![205 "SINGLE PULSE" Button Memory Dump](images/Single-Pulse-Memory-Dump.png)
 
-You can play with rest of the buttons and switches in the **TEST SYSTEM** section, but they don't do anything. These controls manipulated the low-level electronics of the system for testing and maintenance, but the emulator does not operate at that low a level. The **AUDIBLE ALARM** switch is also non-functional at present.
+You can play with rest of the buttons and switches in the **TEST SYSTEM** section, but they don't do anything. These controls manipulated the low-level electronics of the system for testing and maintenance, but the emulator does not operate at that low a level.
 
 The remainder of the switches, buttons and lights work as they would have on a real 205\. There is a good description of this panel and its use in the _[Handbook of Operating Procedures for the Burroughs 205](http://bitsavers.org/pdf/burroughs/electrodata/205/3044-A_B205_Operating_Procedures_Jun60.pdf)_ at bitsavers.org. The following is a summary of these controls and indicators.
 
@@ -45,6 +45,15 @@ This portion of the panel holds status and alarm indicators for the processor:
 **F.C.**: This lamp is lit and the processor halts when a "Forbidden Combination" is detected in one of the registers. A Forbidden Combination is any digit with a binary value greater than nine (i.e., hexadecimal values A-F). Since the 205 did not do parity checking, this served as a basic integrity check on the data. The hardware checked for these bit patterns as digits shifted through the low-order digit in the registers, but the emulator checks for them as digits go through the decimal adder -- almost, but not quite the same thing. Forbidden Combinations in the emulator are rare. They are usually caused by invalid input data, especially in magnetic tape image files. In the past they have also occurred due to bugs in the emulator.
 
 **IDLE**: This lamp is lit whenever the processor is not executing in continuous mode. See the **STEP/CONTINUOUS** switch below for more on what this means.
+
+**AUD. ALARM**: This switch controls whether an audible buzzer will sound when the processor stops due to one of the four alarm conditions above or when a STOP (08) instruction is executed. There is a similar switch on the Control Console. _Both_ switches must be in the **ON** position in order for the alarm to sound. If either switch is off, the audible alarm is disabled. The alarm also will not sound if the processor is halted by clicking the **STOP** or **CLEAR** buttons on either console, or by changing the **STEP/CONTINUOUS** switch to **STEP**.
+
+The alarm can be silenced by resuming continuous operation, turning off one of the switches, clicking the **RESET** button for the alarm condition that caused the halt, or clicking the **CLEAR** button on either console.
+
+Note that the setting of the alarm switch on the Control Console will be preserved and restored across emulator power off/on cycles, but the alarm switch on the Supervisory Panel will always revert to **DISABLED** when the emulator is powered on. There are two reasons for this:
+
+  * It will prevent a rather annoying sound from playing unless the user really wants to hear it.
+  * The browser control that plays the sound is part of the Supervisory Panel. Since about 2019, the major browsers inhibit audio from playing unless the user has first interacted with the page containing the control in some fashion, e.g., by means of a mouse click. Thus a user clicking the **AUD. ALARM** switch to change it from DISABLED to ON will satisfy this requirement.
 
 ## CLEAR Button
 
@@ -102,7 +111,7 @@ The lamps in this portion of the panel reflect internal toggles that control the
 
 # Control Console
 
-The Control Console is infamous for its appearance as a prop in TV shows such as _Lost in Space_ and _Batman_, and in movies such as _Angry Red Planet_ and _Fantastic Voyage_. It has something of a cult following due to that film exposure.
+The Control Console is infamous for its use as a prop in TV shows such as _Lost in Space_ and _Batman_, and in movies such as _Angry Red Planet_ and _Fantastic Voyage_. It has something of a cult following due to that exposure.
 
 For most 205 operational purposes, you can do the same things from the Control Console you can from the Supervisory Panel, just in a different way. There are a few things that can be done only from the Control Console.
 
@@ -120,7 +129,9 @@ The **IDLE**, **CONTROL**, **OVERFLOW**, **EXECUTE**, and **FETCH** lamps have t
 
 The **FC/SA** lamp is a combination of the **F.C.** and **SECTOR** alarm lamps on the Supervisory Panel. Either alarm condition will cause this lamp to light. Sector alarms do not occur in the emulator, and Forbidden Combination alarms are very unusual.
 
-As with the Supervisory Panel, the **AUDIBLE ALARM** switch on the Control Console is presently non-functional.
+The **AUDIBLE ALARM** switch controls whether an audible buzzer will sound if the processor halts due to one of the alarm conditions (Overflow, Forbidden Combination, Sector Alarm) or a STOP (08) instruction is executed. Both this switch and the **AUD. ALARM** switch on the Supervisory Panel must be in the *ON* position in order for the alarm to sound.
+
+The alarm can be silenced by resuming continuous operation, turning off one of the alarm switches, clicking the **RESET** button on the Supervisory Panel for the alarm condition that caused the halt, or clicking the **CLEAR** button on either console. See the discussion for the **AUD. ALARM** switch in the section on the Supervisory Panel above for additional details.
 
 ## OPERATION Section
 

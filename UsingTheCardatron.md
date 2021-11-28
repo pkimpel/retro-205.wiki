@@ -50,7 +50,7 @@ The **FLO** (Format Lockout) lamp lights when reload lockout has been initiated 
 
 Format Lockout was always signaled by a multiple punch in the format-select column of the card. The 8-punch set Format Lockout, and the second punch (1-7) specified the format band to be used for the card. Trying to simulate multiple card-column punches with ASCII characters in a text file is a little awkward, but the following characters in the format column can be used to initiate format lockout:
 
-  * ` \` ` = 1-8 punch (grave accent)
+  * <code>\`</code> = 1-8 punch (grave accent)
   * `:` = 2-8 punch
   * `#` = 3-8 punch
   * `@` = 4-8 punch
