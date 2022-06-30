@@ -52,8 +52,8 @@ The alarm can be silenced by resuming continuous operation, turning off one of t
 
 Note that the setting of the alarm switch on the Control Console will be preserved and restored across emulator power off/on cycles, but the alarm switch on the Supervisory Panel will always revert to **DISABLED** when the emulator is powered on. There are two reasons for this:
 
-  * It will prevent a rather annoying sound from playing unless the user really wants to hear it.
-  * The browser control that plays the sound is part of the Supervisory Panel. Since about 2019, the major browsers inhibit audio from playing unless the user has first interacted with the page containing the control in some fashion, e.g., by means of a mouse click. Thus a user clicking the **AUD. ALARM** switch to change it from DISABLED to ON will satisfy this requirement.
+  * It will prevent a rather annoying sound from playing unless the user really wants to hear the alarm.
+  * The browser control that plays the sound is part of the Supervisory Panel. Since about 2019, the major browsers inhibit audio from playing unless the user has first interacted in some fashion with the page containing the control, e.g., by means of a mouse click. A user clicking the **AUD. ALARM** switch to change it from DISABLED to ON will satisfy this requirement.
 
 ## CLEAR Button
 
@@ -129,9 +129,9 @@ The **IDLE**, **CONTROL**, **OVERFLOW**, **EXECUTE**, and **FETCH** lamps have t
 
 The **FC/SA** lamp is a combination of the **F.C.** and **SECTOR** alarm lamps on the Supervisory Panel. Either alarm condition will cause this lamp to light. Sector alarms do not occur in the emulator, and Forbidden Combination alarms are very unusual.
 
-The **AUDIBLE ALARM** switch controls whether an audible buzzer will sound if the processor halts due to one of the alarm conditions (Overflow, Forbidden Combination, Sector Alarm) or a STOP (08) instruction is executed. Both this switch and the **AUD. ALARM** switch on the Supervisory Panel must be in the *ON* position in order for the alarm to sound.
+The **AUDIBLE ALARM** switch controls whether an audible buzzer will sound if the processor halts due to one of the alarm conditions (Overflow, Forbidden Combination, Sector Alarm) or a STOP (08) instruction is executed. Both this switch and the **AUD. ALARM** switch on the Supervisory Panel must be in the **ON** position in order for the alarm to sound.
 
-The alarm can be silenced by resuming continuous operation, turning off one of the alarm switches, clicking the **RESET** button on the Supervisory Panel for the alarm condition that caused the halt, or clicking the **CLEAR** button on either console. See the discussion for the **AUD. ALARM** switch in the section on the Supervisory Panel above for additional details.
+The alarm can be silenced by resuming continuous operation, turning off one of the alarm switches, clicking the **RESET** button on the Supervisory Panel for the alarm condition that caused the halt, or clicking the **CLEAR** button on either console. See the discussion for the **AUD. ALARM** switch in the section above on the Supervisory Panel for additional details.
 
 ## OPERATION Section
 
